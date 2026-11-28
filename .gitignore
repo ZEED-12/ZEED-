@@ -1,0 +1,14 @@
+# work files that stay on this machine
+_backup/
+autopsy-output/
+design-system/
+*.mov
+*.mp4
+!assets/work/*.mp4
+# old versions not used by the site (includes personal photos)
+assets/head/
+assets/img/frames/
+assets/img/me.webp
+assets/js/app.js
+assets/js/world.js
+assets/css/main.css
