@@ -79,7 +79,7 @@
   };
   const discs = (id) => STATS[id].d.split('').map((k) => `<i class="disc disc--${k}"></i>`).join('');
   const ARCHIVE = [
-    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, stack: 'Python · Groq · Whisper',
+    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, img: W + 'jarvis.webp', stack: 'Python · Groq · Whisper',
       desc: { en: 'A desktop AI agent that speaks Saudi Arabic — Groq LPUs, speech-to-text in about 150 ms, and tools it can run.', ar: 'عميل ذكي لسطح المكتب يتكلّم باللهجة السعودية — معالجات Groq، وتفريغ صوتي في نحو 150 ملي ثانية، وأدوات ينفّذها.' } },
     { id: 'tts', name: { en: 'Arabic TTS Studio', ar: 'استوديو الصوت العربي' }, stack: 'Python · PEFT · LoRA',
       desc: { en: 'Text-to-speech and voice cloning for Arabic, fine-tuned with LoRA on a 4 GB GPU.', ar: 'تحويل النص إلى كلام واستنساخ الأصوات بالعربية، بضبط LoRA على بطاقة رسوميات 4 جيجابايت.' } },
