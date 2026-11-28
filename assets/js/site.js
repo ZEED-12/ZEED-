@@ -46,7 +46,7 @@
     },
     boomah: {
       num: '03', name: { en: 'Boomah', ar: 'بومة' },
-      cover: { img: W + 'boomah-site.webp' },
+      cover: { card: { en: ['Learn', 'Build', 'Share', 'Ask'], ar: ['تعلّم', 'ابنِ', 'شارك', 'اسأل'] } },
       line: { en: 'An Arabic-first platform for learning tech by building.', ar: 'منصة عربية أولاً لتعلّم التقنية بالبناء.' },
       field: { en: 'Web platform · Education', ar: 'منصة ويب · تعليم' },
       stack: 'Next.js', status: { en: 'MVP — ready to deploy', ar: 'نسخة أولى جاهزة للنشر' },
@@ -54,7 +54,7 @@
         en: 'Boomah is built around one loop: learn → build → share → ask for help. It has real email accounts, an admin dashboard for fields, courses and lessons with copyable code, progress tracking and “continue where you left off”, official and community projects, a library, saved items, reports and moderation, internal analytics, dark mode, and both Arabic and English.',
         ar: 'تقوم بومة على حلقة واحدة: تعلّم ← ابنِ ← شارك ← اطلب المساعدة. فيها حسابات حقيقية بالبريد، ولوحة إدارة للمجالات والدورات والدروس بكود قابل للنسخ، وتتبّع للتقدّم و«تابع من حيث توقفت»، ومشاريع رسمية ومشاريع للمجتمع، ومكتبة ومحفوظات، وبلاغات وإشراف، وتحليلات داخلية، ووضع داكن، والعربية والإنجليزية.'
       },
-      media: [{ img: W + 'boomah-site.webp', wide: 1 }, 'assets/img/boomah.webp']
+      media: []
     },
     sd: {
       num: '04', name: { en: 'SD Image Station', ar: 'محطة توليد الصور' },
@@ -79,7 +79,7 @@
   };
   const discs = (id) => STATS[id].d.split('').map((k) => `<i class="disc disc--${k}"></i>`).join('');
   const ARCHIVE = [
-    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, img: W + 'jarvis.webp', stack: 'Python · Groq · Whisper',
+    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, stack: 'Python · Groq · Whisper',
       desc: { en: 'A desktop AI agent that speaks Saudi Arabic — Groq LPUs, speech-to-text in about 150 ms, and tools it can run.', ar: 'عميل ذكي لسطح المكتب يتكلّم باللهجة السعودية — معالجات Groq، وتفريغ صوتي في نحو 150 ملي ثانية، وأدوات ينفّذها.' } },
     { id: 'tts', name: { en: 'Arabic TTS Studio', ar: 'استوديو الصوت العربي' }, stack: 'Python · PEFT · LoRA',
       desc: { en: 'Text-to-speech and voice cloning for Arabic, fine-tuned with LoRA on a 4 GB GPU.', ar: 'تحويل النص إلى كلام واستنساخ الأصوات بالعربية، بضبط LoRA على بطاقة رسوميات 4 جيجابايت.' } },
@@ -149,7 +149,9 @@
   function renderFeatures() {
     $('#features').innerHTML = FEATURED.map((id) => {
       const p = PROJECTS[id];
-      const media = p.cover.video
+      const media = p.cover.card
+        ? `<ol class="feat__card" aria-hidden="true">${L(p.cover.card).map((w, k) => `<li><span dir="ltr">0${k + 1}</span>${w}</li>`).join('')}</ol>`
+        : p.cover.video
         ? `<video muted loop playsinline preload="metadata" poster="${p.cover.poster}"><source src="${p.cover.video}.mp4" type="video/mp4"><source src="${p.cover.video}.webm" type="video/webm"></video>`
         : `<img src="${p.cover.img}" alt="" loading="lazy" decoding="async">`;
       return `<article class="feat" data-feat="${id}">

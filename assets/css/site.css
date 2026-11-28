@@ -644,3 +644,9 @@ html.a11y-motion .man__tag, html.a11y-motion .man__rise, html.a11y-motion .man__
 .brand { min-width: 44px; }
 .contact__foot a, .socials a { display: inline-flex; align-items: center; min-height: 32px; }
 .nav a { min-width: 28px; text-align: center; }
+/* Boomah: a type-only card instead of a screenshot (its loop: learn, build, share, ask) */
+.feat__card { position: absolute; inset: 0; margin: 0; display: grid; align-content: center; gap: .12em; padding: 6% 9%; list-style: none; background: radial-gradient(rgba(244, 245, 247, .09) 1px, transparent 1px) 0 0 / 18px 18px, #0d0f14; font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 4.6rem); line-height: 1; letter-spacing: -.035em; color: #f4f5f7; }
+.feat__card li { display: flex; align-items: baseline; gap: .45em; }
+.feat__card li span { font-family: var(--f-mono); font-size: .26em; font-weight: 500; letter-spacing: 0; color: var(--cyan); }
+.feat__card li:last-child { color: var(--cyan); }
+html[lang="ar"] .feat__card { text-transform: none; letter-spacing: 0; font-weight: 800; line-height: 1.25; }
