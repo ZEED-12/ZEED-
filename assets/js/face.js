@@ -28,7 +28,9 @@
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
     if (!renderer.capabilities.isWebGL2) throw new Error('WebGL2 required');
-    let dpr = Math.min(devicePixelRatio || 1, isMobile ? 1 : 1.5);
+    // cap the drawing buffer on big screens so the GPU never drops the context
+    const pickDpr = () => { let d = Math.min(devicePixelRatio || 1, isMobile ? 1 : 1.5); const px = innerWidth * innerHeight; if (px * d * d > 2.2e6) d = Math.max(0.6, Math.sqrt(2.2e6 / px)); return d; };
+    let dpr = pickDpr();
     renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false);
     renderer.setClearColor(0x000000, 1);
     renderer.toneMapping = THREE.NoToneMapping;
@@ -185,10 +187,12 @@
 
     function resize() {
       camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+      dpr = pickDpr(); renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr);
       renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight);
       const s = renderer.getDrawingBufferSize(new THREE.Vector2()); crt.uniforms.uRes.value.set(s.x, s.y);
     }
     let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 150); });
+    canvas.addEventListener('webglcontextrestored', () => { resize(); trailTex.needsUpdate = true; });
 
     const scrollY = () => (window.ZEED && window.ZEED.scroll ? window.ZEED.scroll.y : window.scrollY);
     const clock = new THREE.Clock();
@@ -269,7 +273,7 @@
       api._wantStart = false;
       if (reduced || !window.gsap) { st.power = 1; st.intro = 0; return; }
       window.gsap.to(st, { power: 1, duration: 0.9, delay: 0.05, ease: 'power3.inOut' });
-      window.gsap.to(st, { intro: 0, duration: 2.4, delay: 0.7, ease: 'power2.inOut' });
+      window.gsap.to(st, { intro: 0, duration: 1.6, delay: 0.3, ease: 'power2.inOut' });
     };
     if (api._wantStart) api.start();
     renderer.compile(scene, camera);

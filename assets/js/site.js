@@ -420,6 +420,7 @@
     drawDots(shown, now);
     if (shown >= 1 && !choice.classList.contains('is-ready')) {
       choice.classList.add('is-ready');
+      load3d();                                   // the face loads while the visitor reads the gate
       if (hasGsap) gsap.from(choice.children, { y: 14, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'expo.out' });
       $('#enter-sound').focus({ preventScroll: true });
     }
