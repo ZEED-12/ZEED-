@@ -206,7 +206,7 @@
       tmp.set(0, pins.position.y + FACE_H * 0.12, 0).project(camera);
       const fcx = (tmp.x * 0.5 + 0.5) * innerWidth, fcy = (-tmp.y * 0.5 + 0.5) * innerHeight;
       let gx, gy;
-      if (pointer.mouse && now - pointer.moved < 3500) { gx = (pointer.x - fcx) / (innerWidth * 0.3); gy = (fcy - pointer.y) / (innerHeight * 0.32); }
+      if (pointer.mouse && now - pointer.moved < 3500) { gx = (pointer.x - fcx) / (innerWidth * 0.24); gy = (fcy - pointer.y) / (innerHeight * 0.3); }
       else { gx = Math.sin(time * 0.33) * 0.95; gy = Math.sin(time * 0.5 + 1) * 0.55; }
       gx = Math.max(-1, Math.min(1, gx)); gy = Math.max(-0.8, Math.min(1, gy));
       const k = 1 - Math.exp(-dt * 7); st.look.x += (gx - st.look.x) * k; st.look.y += (gy - st.look.y) * k;
@@ -220,6 +220,10 @@
           st.cur = best; st.mixT = 0; st.glitch = Math.min(1, st.glitch + 0.5);
         }
       }
+      // the whole pin block turns in 3D toward the cursor (continuous, between the pose swaps)
+      const kr = 1 - Math.exp(-dt * 5);
+      pins.rotation.y += ((reduced ? 0 : st.look.x * 0.45) - pins.rotation.y) * kr;
+      pins.rotation.x += ((reduced ? 0 : -st.look.y * 0.2) - pins.rotation.x) * kr;
       if (st.mixT < 1) st.mixT = Math.min(1, st.mixT + dt / 0.22);
       U.uMix.value = st.mixT * st.mixT * (3 - 2 * st.mixT);
       st.glitch *= Math.exp(-dt * 6);
