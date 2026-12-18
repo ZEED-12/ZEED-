@@ -25,10 +25,10 @@
       cover: { video: W + 'tadwir', poster: W + 'tadwir-poster.webp' },
       line: { en: 'A smart kiosk that gives old phones a second life.', ar: 'كشك ذكي يمنح الجوالات القديمة حياة ثانية.' },
       field: { en: 'Hardware · AI · Product', ar: 'عتاد · ذكاء اصطناعي · منتج' },
-      stack: 'Python · Arduino · Computer vision',
+      stack: 'Python · Arduino · Computer vision · Claude API · Telegram',
       body: {
-        en: 'Tadwir receives used devices for recycling. It runs a cable diagnostic, guides the customer to photograph the device, an AI model reads the photos and writes a condition report, the device is priced on the spot, then pays out or donates the value. Every session ends with a digital receipt, and every order reaches the owner as an Excel report. Below: the intro film, the kiosk interface, and the first neon version.',
-        ar: 'يستقبل تدوير الأجهزة المستعملة لإعادة تدويرها: يفحصها بالسلك، ويرشد العميل لتصويرها، ويقرأ نموذج ذكاء اصطناعي الصور ويكتب تقرير الحالة، ويسعّر الجهاز في لحظته، ثم يحوّل القيمة أو يتبرّع بها. تنتهي كل جلسة بإيصال رقمي، ويصل كل طلب إلى المالك كملف Excel. في الأسفل: الفيلم التعريفي، وواجهة الكشك، والإصدار الأول بتصميم النيون.'
+        en: 'Tadwir receives used devices for recycling. It runs a cable diagnostic, guides the customer to photograph the device, sends the photos to Claude for a condition report, prices the device on the spot, then pays out or donates the value. Every session ends with a digital receipt, and every order reaches the owner as an Excel report over Telegram. Below: the intro film, the kiosk interface, and the first neon version.',
+        ar: 'يستقبل تدوير الأجهزة المستعملة لإعادة تدويرها: يفحصها بالسلك، ويرشد العميل لتصويرها، ويرسل الصور إلى Claude ليكتب تقرير الحالة، ويسعّر الجهاز في لحظته، ثم يحوّل القيمة أو يتبرّع بها. تنتهي كل جلسة بإيصال رقمي، ويصل كل طلب إلى المالك كملف Excel عبر Telegram. في الأسفل: الفيلم التعريفي، وواجهة الكشك، والإصدار الأول بتصميم النيون.'
       },
       media: [{ video: W + 'tadwir', poster: W + 'tadwir-poster.webp', wide: 1 }, W + 'tadwir-welcome.webp', W + 'tadwir-camera.webp', W + 'tadwir-scan.webp', W + 'tadwir-value.webp', W + 'tadwir-payout.webp', W + 'tadwir-receipt.webp', { img: W + 'tadwir-v1.webp', wide: 1 }, W + 'tadwir-v1-receipt.webp', 'assets/img/tadwir.webp']
     },
@@ -79,8 +79,8 @@
   };
   const discs = (id) => STATS[id].d.split('').map((k) => `<i class="disc disc--${k}"></i>`).join('');
   const ARCHIVE = [
-    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, img: W + 'jarvis.webp', stack: 'Python · Whisper · Voice',
-      desc: { en: 'A desktop AI agent that speaks Saudi Arabic — speech-to-text in about 150 ms, and tools it can run.', ar: 'عميل ذكي لسطح المكتب يتكلّم باللهجة السعودية — تفريغ صوتي في نحو 150 ملي ثانية، وأدوات ينفّذها.' } },
+    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, img: W + 'jarvis.webp', stack: 'Python · Groq · Whisper',
+      desc: { en: 'A desktop AI agent that speaks Saudi Arabic — Groq LPUs, speech-to-text in about 150 ms, and tools it can run.', ar: 'عميل ذكي لسطح المكتب يتكلّم باللهجة السعودية — معالجات Groq، وتفريغ صوتي في نحو 150 ملي ثانية، وأدوات ينفّذها.' } },
     { id: 'tts', name: { en: 'Arabic TTS Studio', ar: 'استوديو الصوت العربي' }, stack: 'Python · PEFT · LoRA',
       desc: { en: 'Text-to-speech and voice cloning for Arabic, fine-tuned with LoRA on a 4 GB GPU.', ar: 'تحويل النص إلى كلام واستنساخ الأصوات بالعربية، بضبط LoRA على بطاقة رسوميات 4 جيجابايت.' } },
     { id: 'conrah', name: { en: 'Conrah AI', ar: 'Conrah AI' }, img: 'assets/img/ai.webp', stack: 'Python · local LLM',
@@ -145,48 +145,40 @@
   $$('.sound').forEach((b) => b.addEventListener('click', () => (playing ? pause() : play())));
 
   /* ---------------- i18n + rendering ---------------- */
-  /* ---------------- the work chapter: text on the page, the picture is the wall ---------------- */
-  const SCENE = {
-    tadwir: () => ({ id: 'p0', kind: 'video', src: W + 'tadwir', tint: 'm' }),
-    engine: () => ({ id: 'p1', kind: 'img', src: W + 'engine-boat.webp', tint: 'c' }),
-    boomah: () => ({ id: 'p2-' + lang, kind: 'text', words: lang === 'ar' ? ['تعلّم', 'ابنِ', 'شارك', 'اسأل'] : ['LEARN', 'BUILD', 'SHARE', 'ASK'] }),
-    sd: () => ({ id: 'p3', kind: 'img', src: W + 'sd-falls.webp', tint: 'c' })
-  };
-  let wkIdx = 0;
-  const wall = () => window.ZEEDWall;
-  function renderWork() {
-    $('#wk-items').innerHTML = FEATURED.map((id, i) => {
+  const DIMS = { tadwir: '1280 × 720', engine: '1600 × 900', boomah: '1400 × 966', sd: '1200 × 1200' };
+  function renderFeatures() {
+    $('#features').innerHTML = FEATURED.map((id) => {
       const p = PROJECTS[id];
-      const fb = p.cover.video ? `<img class="wk__fb" src="${p.cover.poster}" alt="" loading="lazy">` : (p.cover.img ? `<img class="wk__fb" src="${p.cover.img}" alt="" loading="lazy">` : '');
-      return `<article class="wk__item${i === wkIdx ? ' is-on' : ''}" data-i="${i}" aria-label="${L(p.name)}">
-        ${fb}
-        <button class="wk__hit" type="button" data-open="${id}" data-cursor="cursor_view" tabindex="-1" aria-label="${L(p.name)} — ${t('view_case')}"></button>
-        <div class="wk__body">
-          <span class="mono dim" dir="ltr">${discs(id)}${p.num} / 04</span>
-          <h3 class="wk__name">${L(p.name)}</h3>
-          <p class="feat__line">${L(p.line)}</p>
-          <ul class="feat__stats">${STATS[id].s.map(([v, l]) => `<li><b dir="ltr">${v}</b><span>${L(l)}</span></li>`).join('')}</ul>
-          <dl class="feat__meta">
-            <div><dt class="mono dim">${t('field')}</dt><dd class="mono">${L(p.field)}</dd></div>
-            <div><dt class="mono dim">${t('stack')}</dt><dd class="mono" dir="ltr">${p.stack}</dd></div>
-          </dl>
-          <button class="btn btn--sq" type="button" data-open="${id}">${t('view_case')} →</button>
+      const media = p.cover.card
+        ? `<ol class="feat__card" aria-hidden="true">${L(p.cover.card).map((w, k) => `<li><span dir="ltr">0${k + 1}</span>${w}</li>`).join('')}</ol>`
+        : p.cover.video
+        ? `<video muted loop playsinline preload="metadata" poster="${p.cover.poster}"><source src="${p.cover.video}.mp4" type="video/mp4"><source src="${p.cover.video}.webm" type="video/webm"></video>`
+        : `<img src="${p.cover.img}" alt="" loading="lazy" decoding="async">`;
+      return `<article class="feat" data-feat="${id}">
+        <div class="feat__sticky wrap">
+          <div class="feat__text">
+            <span class="mono dim" dir="ltr">${discs(id)}${p.num} / 04</span>
+            <h3 class="feat__name">${L(p.name)}</h3>
+            <dl class="feat__meta">
+              <div><dt class="mono dim">${t('field')}</dt><dd class="mono">${L(p.field)}</dd></div>
+              <div><dt class="mono dim">${t('stack')}</dt><dd class="mono" dir="ltr">${p.stack}</dd></div>
+            </dl>
+            <p class="feat__line">${L(p.line)}</p>
+            <ul class="feat__stats">${STATS[id].s.map(([v, l]) => `<li><b dir="ltr">${v}</b><span>${L(l)}</span></li>`).join('')}</ul>
+            <button class="btn btn--sq" type="button" data-open="${id}">${t('view_case')} →</button>
+          </div>
+          <figure class="feat__fig">
+            <figcaption class="mono dim">${t('fig')} ${p.num} — ${L(p.name)}</figcaption>
+            <button class="feat__media" type="button" data-open="${id}" data-cursor="cursor_view" aria-label="${L(p.name)} — ${t('view_case')}">
+              ${media}
+              <i class="hd hd--tl"></i><i class="hd hd--tr"></i><i class="hd hd--bl"></i><i class="hd hd--br"></i>
+            </button>
+            <span class="mono feat__dim" dir="ltr">${DIMS[id]}</span>
+          </figure>
         </div>
       </article>`;
     }).join('');
-    $('#wk-dots').innerHTML = FEATURED.map((id, i) => `<li><button type="button" data-wk="${i}" aria-label="${L(PROJECTS[id].name)}" aria-current="${i === wkIdx}"><span dir="ltr">0${i + 1}</span></button></li>`).join('');
   }
-  function setWk(i, pushScene) {
-    wkIdx = i;
-    $$('.wk__item').forEach((el, k) => el.classList.toggle('is-on', k === i));
-    $$('#wk-dots button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-    if (pushScene && wall()) wall().scene(SCENE[FEATURED[i]]());
-  }
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-wk]'); if (!b) return;
-    const wk = $('.wk'), y = wk.getBoundingClientRect().top + scroll.y + (Number(b.dataset.wk) + 0.5) / 4 * (wk.offsetHeight - innerHeight);
-    scrollTo(y);
-  });
   function renderRows() {
     $('#rows').innerHTML = ARCHIVE.map((a, i) => `<li><button class="row" type="button" data-row="${a.id}" ${a.img ? `data-img="${a.img}"` : ''} data-cursor="cursor_open">
       <span class="mono dim">${String(i + 5).padStart(2, '0')}</span>
@@ -195,6 +187,9 @@
       <span class="mono row__stack" dir="ltr">${a.stack}</span>
     </button></li>`).join('');
   }
+  function splitStatement() {   // manifesto: the last word rises letter by letter (Latin only; Arabic stays joined)
+    $$('.man__rise').forEach((el) => { if (lang === 'ar') return; el.innerHTML = Array.from(el.textContent).map((ch, i) => `<span class="ch" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); });
+  }
   function applyLanguage(l) {
     lang = l; store.set('zeed-lang', l);
     html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr';
@@ -202,8 +197,7 @@
     $$('[data-accent]').forEach((el) => { const w = el.textContent.trim().split(/\s+/); if (w.length < 2) return; const last = w.pop(); el.innerHTML = `${w.join(' ')} <span class="accent-w">${last}</span>`; });
     $$('[data-i18n-aria]').forEach((el) => { const v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
     $$('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
-    renderWork(); renderRows(); setSoundUI();
-    if (wall() && wall().refresh) wall().refresh();
+    renderFeatures(); renderRows(); splitStatement(); setSoundUI();
     const cn = $('#ch-name'); if (cn && cn.dataset.k) cn.textContent = t(cn.dataset.k);
     document.title = l === 'ar' ? 'زيد السبيعي' : 'Zeed Al-Subaie';
   }
@@ -211,6 +205,23 @@
   /* ---------------- pointer (the pixel face lives in face.js) ---------------- */
   const pointer = { x: innerWidth / 2, y: innerHeight / 2, moved: -99 };
   addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; if (e.pointerType === 'mouse') pointer.moved = performance.now(); }, { passive: true });
+
+  /* ---------------- floating work cards ---------------- */
+  const cards = $$('.fcard');
+  let cardsIn = 0;
+  function tickCards(now) {
+    if (scroll.y > innerHeight * 1.3) return;
+    const mx = pointer.x / innerWidth - 0.5, my = pointer.y / innerHeight - 0.5;
+    const s = Math.min(1, scroll.y / innerHeight);
+    cards.forEach((c, i) => {
+      const d = Number(c.dataset.depth) || 1;
+      const fl = reduced ? 0 : Math.sin(now / 1000 * (0.55 + i * 0.13) + i * 2) * 7;
+      const out = reduced ? 0 : s * 220 * d;
+      const dir = (i % 2 ? 1 : -1) * (html.dir === 'rtl' ? -1 : 1);
+      c.style.transform = `translate3d(${(mx * -34 * d + dir * out * 0.6).toFixed(1)}px, ${(my * -24 * d + fl - out).toFixed(1)}px, 0) rotate(${(mx * 4 * d).toFixed(2)}deg)`;
+      c.style.opacity = (cardsIn * (1 - s * 1.2)).toFixed(3);
+    });
+  }
 
   /* ---------------- cursor + archive preview ---------------- */
   const youEl = $('.cursor__you');
@@ -225,8 +236,7 @@
       html.classList.toggle('cursor-label', !!lab);
       if (lab) clabel.textContent = t(lab.dataset.cursor);
       const row = e.target.closest('.row[data-img]');
-      if (row && wall()) wall().scene({ id: 'row-' + row.dataset.row, kind: 'img', src: row.dataset.img, tint: 'c', gain: 0.6, narrow: true });
-      else if (inArchive && !e.target.closest('.row[data-img]') && wall()) wall().scene({ id: 'dim', kind: 'dim' });
+      if (row) { pimg.src = row.dataset.img; preview.classList.add('is-on'); } else preview.classList.remove('is-on');
     });
   }
   function tickCursor() {
@@ -236,6 +246,7 @@
     dot.style.transform = `translate3d(${pointer.x}px,${pointer.y}px,0)`;
     if (youEl) youEl.style.transform = `translate3d(${cur2.x}px,${cur2.y}px,0)`;
     ring.style.transform = `translate3d(${cur2.x}px,${cur2.y}px,0)`;
+    preview.style.transform = `translate3d(${cur2.px + 28}px,${cur2.py - 90}px,0) rotate(${((pointer.x - cur2.px) * 0.04).toFixed(2)}deg)`;
   }
 
   /* ---------------- case study ---------------- */
@@ -276,38 +287,32 @@
   $('#case-close').addEventListener('click', closeCase);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCase(); });
 
-  /* ---------------- scroll choreography: the wall is the one stage ---------------- */
-  let inArchive = false;
+  /* ---------------- scroll choreography ---------------- */
   function initScroll() {
     if (!hasGsap || !window.ScrollTrigger) return;
     ScrollTrigger.getAll().forEach((s) => s.kill());
     gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true } });
-    // persistent chapter indicator
+    // persistent chapter indicator (PDF: a visible "where am I")
     const chs = $$('[data-ch]'), chN = $('#ch-n'), chName = $('#ch-name');
     const setCh = (k) => { if (!chN) return; chN.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(chs.length).padStart(2, '0'); chName.dataset.k = chs[k].dataset.ch; chName.textContent = t(chs[k].dataset.ch); };
     chs.forEach((sec, k) => ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (st) => { if (st.isActive) setCh(k); } }));
     setCh(0);
-    // what the wall shows follows the chapter
-    const SEC = [
-      ['#top', () => ({ id: 'face', kind: 'face' })],
-      ['#say', () => ({ id: 'mark', kind: 'mark', cx: 0.74, size: 0.37 })],
-      ['.wk', () => SCENE[FEATURED[wkIdx]]()],
-      ['#archive', () => { inArchive = true; return { id: 'dim', kind: 'dim' }; }],
-      ['#contact', () => ({ id: 'mark2', kind: 'mark', cx: 0.78, cy: 0.4, size: 0.3, gain: 0.6, cyTall: 0.76 })]
-    ];
-    SEC.forEach(([sel, fn]) => ScrollTrigger.create({ trigger: sel, start: 'top 60%', end: 'bottom 60%',
-      onToggle: (st) => { if (sel === '#archive') inArchive = st.isActive; if (st.isActive && wall()) wall().scene(fn()); } }));
-    // the paper chapters sit on top of the wall: stop drawing it there
-    ScrollTrigger.create({ trigger: '#doing', endTrigger: '#about', start: 'top 92%', end: 'bottom 8%', onToggle: (st) => wall() && wall().hide(st.isActive) });
-    // the work chapter: one project per stretch of scroll
-    ScrollTrigger.create({ trigger: '.wk', start: 'top top', end: 'bottom bottom', onUpdate: (st) => { const i = Math.min(FEATURED.length - 1, Math.floor(st.progress * FEATURED.length)); if (i !== wkIdx) setWk(i, st.isActive); } });
+    // manifesto (diegogomes): pinned frames of kinetic type, one per stretch of scroll
+    const man = $('.manifesto');
+    if (man && !reduced) {
+      const frames = $$('.man__f', man), n = frames.length;
+      const setF = (i) => {
+        frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
+        man.classList.toggle('is-light', !!(frames[i] && frames[i].dataset.light));
+        const sc = frames[i] && $('[data-scr]', frames[i]); if (sc) scramble(sc);
+      };
+      man._i = 0; setF(0);
+      ScrollTrigger.create({ trigger: man, start: 'top top', end: 'bottom bottom', onUpdate: (st) => { const i = Math.min(n - 1, Math.floor(st.progress * n)); if (i !== man._i) { man._i = i; setF(i); } } });
+    }
     if (reduced) return;
-    // hero departs
-    gsap.to('.hero__name, .hero__im, .hero__row, .hero__tags', { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: true } });
-    // the statement: each line rises into place
-    gsap.from('.say__l', { yPercent: 105, duration: 1.1, stagger: 0.09, ease: 'expo.out', scrollTrigger: { trigger: '.say', start: 'top 62%', once: true } });
-    gsap.from('.say__n', { opacity: 0, y: 16, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.say', start: 'top 40%', once: true } });
-    // Code x Hardware: the two words slide in from opposite edges
+    // hero departs: head sinks, name rises
+    gsap.to('.hero__name, .hero__im, .hero__row, .hero__tags', { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: true } });
+    // Code x Hardware: the two words slide in from opposite edges (sbwebdesign)
     const xw = $('.xword');
     if (xw) {
       const dx = html.dir === 'rtl' ? -1 : 1, xst = () => ({ trigger: xw, start: 'top bottom', end: 'center 55%', scrub: true });
@@ -315,7 +320,53 @@
       gsap.fromTo($('.xword__b', xw), { xPercent: 80 * dx, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: xst() });
       gsap.fromTo($('.xword__x', xw), { rotate: -180, scale: 0.3 }, { rotate: 0, scale: 1, ease: 'none', scrollTrigger: xst() });
     }
-    gsap.from('.row', { y: 16, opacity: 0, duration: 0.45, stagger: 0.035, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#rows', start: 'top 80%', once: true } });
+    // live editor (sbwebdesign): the headline gets designed as you scroll
+    const ed = $('.editor');
+    if (ed) {
+      const txt = $('#ed-text'), fr = $('#ed-frame'), cur = $('#ed-cursor'), scrib = $('.ed__scrib path', ed);
+      const L2 = scrib ? scrib.getTotalLength() : 0; if (scrib) { scrib.style.strokeDasharray = L2; scrib.style.strokeDashoffset = L2; }
+      const W8 = ['Thin 100', 'Light 300', 'Regular 400', 'Medium 500', 'Bold 700', 'Black 900'];
+      const apply = (p) => {
+        const e = (x) => Math.min(1, Math.max(0, x));
+        const a = e(p / 0.35), b = e((p - 0.3) / 0.3), c = e((p - 0.62) / 0.25);
+        const max = Math.min(96, innerWidth * 0.062), size = 18 + (max - 18) * a;
+        const wt = Math.round(300 + 600 * b), tr = -0.045 * b, ld = 1.5 - 0.58 * a;
+        txt.style.fontSize = size.toFixed(1) + 'px'; txt.style.fontWeight = wt; txt.style.letterSpacing = tr.toFixed(3) + 'em'; txt.style.lineHeight = ld.toFixed(2);
+        ed.style.setProperty('--hl', c.toFixed(3));
+        if (scrib) scrib.style.strokeDashoffset = (L2 * (1 - e((p - 0.72) / 0.2))).toFixed(1);
+        $('#ed-size').textContent = Math.round(size); $('#ed-weight').textContent = W8.reduce((best, w) => (Math.abs(parseInt(w.split(' ')[1], 10) - wt) < Math.abs(parseInt(best.split(' ')[1], 10) - wt) ? w : best));
+        $('#ed-track').textContent = Math.round(tr * 100 * 10) / 10 + '%'; $('#ed-lead').textContent = Math.round(ld * 100) + '%';
+        $('#ed-col').textContent = c > 0.5 ? '#5AC5F1' : '#F4F5F7'; $('#ed-sw').style.background = c > 0.5 ? 'var(--cyan)' : 'var(--ink)';
+        $('#ed-status').textContent = p > 0.92 ? 'Shipped ✓' : (p > 0.5 ? 'Refining…' : 'Draft');
+        $('#ed-zoom').textContent = Math.round(100 + 25 * a) + '%';
+        const r = fr.getBoundingClientRect(); $('#ed-dim').textContent = `W ${Math.round(r.width)} × H ${Math.round(r.height)}`;
+        const tx = p < 0.35 ? 0.2 + p : (p < 0.62 ? 0.82 : 0.6 - (p - 0.62)); cur.style.left = (tx * 100).toFixed(1) + '%'; cur.style.top = (30 + Math.sin(p * 9) * 18).toFixed(1) + '%';
+      };
+      apply(reduced ? 1 : 0);
+      if (!reduced) ScrollTrigger.create({ trigger: ed, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (st) => apply(st.progress) });
+    }
+    // route (sbwebdesign): the path draws and each step lights when it is reached
+    const route = $('.route');
+    if (route) {
+      const path = $('#route-path'), Lr = path.getTotalLength(), svg = $('.route__svg'), nodes = $$('.route__node', route);
+      const place = () => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; nodes.forEach((n) => { const pt = path.getPointAtLength(Lr * Number(n.dataset.at)); n.style.left = (pt.x / vb.width * 100) + '%'; n.style.top = (pt.y / vb.height * 100) + '%'; }); };
+      place(); addEventListener('resize', place);
+      path.style.strokeDasharray = Lr;
+      const draw = (p) => { path.style.strokeDashoffset = (Lr * (1 - p)).toFixed(1); nodes.forEach((n) => n.classList.toggle('is-on', p >= Number(n.dataset.at) - 0.02)); };
+      draw(reduced ? 1 : 0);
+      if (!reduced) ScrollTrigger.create({ trigger: route, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (st) => draw(st.progress) });
+    }
+    // featured (diegogomes): each project holds while its figure turns in 3D
+    $$('.feat').forEach((f) => {
+      const m = $('.feat__media', f), fig = $('.feat__fig', f);
+      gsap.fromTo(m, { rotateY: html.dir === 'rtl' ? 22 : -22, rotateX: 10, scale: 0.86, transformPerspective: 1400 },
+        { rotateY: html.dir === 'rtl' ? -10 : 10, rotateX: -6, scale: 1, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.from($$('.feat__text > *', f), { y: 20, opacity: 0, duration: 0.45, stagger: 0.035, ease: 'back.out(1.4)', scrollTrigger: { trigger: f, start: 'top 55%', once: true } });
+      gsap.fromTo(fig, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(-10% -10% -10% -10%)', duration: 1.1, ease: 'expo.inOut', scrollTrigger: { trigger: f, start: 'top 70%', once: true } });
+      const v = $('video', m);
+      if (v) ScrollTrigger.create({ trigger: f, start: 'top bottom', end: 'bottom top', onToggle: (st) => { if (st.isActive) v.play().catch(() => {}); else v.pause(); } });
+    });
+    gsap.from('.row', { y: 16, opacity: 0, scale: 0.98, duration: 0.45, stagger: 0.035, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#rows', start: 'top 80%', once: true } });
     gsap.from('.about__text > *', { y: 30, opacity: 0, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.about', start: 'top 60%', once: true } });
     gsap.from('.contact__title', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 75%', once: true } });
     $$('.sec-head .h2').forEach((h) => gsap.from(h, { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } }));
@@ -383,13 +434,14 @@
     if (withSound) play();
     document.body.classList.remove('is-locked');
     const finish = () => { gate.remove(); if (lenis) lenis.start(); ScrollTrigger && ScrollTrigger.refresh(); };
-    if (!hasGsap || reduced) { gate.remove(); if (wall()) wall().start(); finish(); return; }
+    if (!hasGsap || reduced) { gate.remove(); cardsIn = 1; if (window.ZEEDFace) window.ZEEDFace.start(); finish(); return; }
     const tl = gsap.timeline({ onComplete: finish });
     tl.to('.gate__inner', { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' })
       .to(gate, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 0.35)
-      .add(() => wall() && wall().start(), 0.6)
-      .from('.hero__name .line > span', { yPercent: 110, duration: 1.2, stagger: 0.1, ease: 'expo.out' }, 1.9)
-      .from('.hero__im, .hero__row, .hero__tags, .header', { opacity: 0, y: 14, duration: 0.45, stagger: 0.035, ease: 'back.out(1.4)' }, 2.1);
+      .add(() => window.ZEEDFace && window.ZEEDFace.start(), 0.6)
+      .from('.hero__name .line > span', { yPercent: 110, duration: 1.2, stagger: 0.1, ease: 'expo.out' }, 2.2)
+      .from('.hero__im, .hero__row, .hero__tags, .header', { opacity: 0, y: 14, duration: 0.45, stagger: 0.035, ease: 'back.out(1.4)' }, 2.4)
+      .to({ v: 0 }, { v: 1, duration: 1.6, ease: 'expo.out', onUpdate() { cardsIn = this.targets()[0].v; } }, 1.4);
   }
   $('#enter-sound').addEventListener('click', () => enter(true));
   $('#enter-silent').addEventListener('click', () => enter(false));
@@ -403,6 +455,36 @@
       .add(swap).to('#curtain', { scaleY: 0, transformOrigin: 'top', duration: 0.7, ease: 'expo.inOut' }, '+=0.1');
   });
 
+
+  /* ---------------- curved project screens (piven / yuusuke) ---------------- */
+  function tickCurve() {
+    if (reduced) return;
+    $$('.feat__media').forEach((m) => {
+      const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const o = ((r.top + r.height / 2) - innerHeight / 2) / innerHeight;   // -1 .. 1
+      m.style.transform = `perspective(1600px) rotateX(${(o * -14).toFixed(2)}deg) scale(${(1 - Math.min(0.08, Math.abs(o) * 0.08)).toFixed(4)})`;
+    });
+  }
+
+  /* ---------------- wavy film strip (holmchrome) ---------------- */
+  const film = $('.film'), filmTrack = $('.film__track');
+  let filmX = 0, filmCells = [];
+  if (filmTrack) { filmTrack.innerHTML += filmTrack.innerHTML; filmCells = $$('.film__cell', filmTrack); }
+  function tickFilm(dt) {
+    if (!film || reduced) return;
+    const r = film.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return;
+    const half = filmTrack.scrollWidth / 2; if (!half) return;
+    filmX -= dt * (38 + Math.min(Math.abs(scroll.v || 0) * 9, 420));
+    if (filmX <= -half) filmX += half;
+    filmTrack.style.transform = `translate3d(${filmX.toFixed(1)}px,0,0)`;
+    const now = performance.now() / 1000, amp = r.height * 0.1;
+    filmCells.forEach((el) => {
+      const sx = filmX + el.offsetLeft + el.offsetWidth / 2;
+      if (sx < -300 || sx > innerWidth + 300) return;
+      const ph = (sx / innerWidth) * Math.PI * 2.2 + now * 0.5;
+      el.style.transform = `perspective(900px) translateY(${(Math.sin(ph) * amp).toFixed(1)}px) rotateZ(${(Math.cos(ph) * 9).toFixed(2)}deg) rotateY(${(Math.cos(ph + 0.6) * 22).toFixed(2)}deg)`;
+    });
+  }
 
   /* ---------------- text scramble (fojcik / carter / aonnoy) ---------------- */
   const GLYPHS = '!<>-_/[]{}=+*^?#01ZD';
@@ -446,8 +528,10 @@
 
   /* ---------------- main loop ---------------- */
   const bars = $$('.bars');
+  let last = performance.now();
   function loop(now) {
-    tickCursor(); tickFrame(now);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    tickCards(now); tickCursor(); tickFrame(now);
     const lv = playing ? envAt(audio.currentTime) * (0.8 + 0.2 * Math.abs(Math.sin(audio.currentTime * Math.PI))) : 0;
     bars.forEach((b) => b.style.setProperty('--lvl', lv.toFixed(2)));
     requestAnimationFrame(loop);
@@ -458,7 +542,7 @@
   addEventListener('scroll', () => { if (!lenis) scroll.y = window.scrollY; }, { passive: true });
   function applyA11y(initial) {
     ['motion', 'big', 'contrast', 'links'].forEach((k) => html.classList.toggle('a11y-' + k, !!A11Y[k]));
-    if (wall()) wall().paused = !!A11Y.face;
+    if (window.ZEEDFace) window.ZEEDFace.paused = !!A11Y.face;
     $$('[data-a11y]').forEach((inp) => { inp.checked = !!A11Y[inp.dataset.a11y]; });
     const r = mqReduce.matches || !!A11Y.motion;
     if (initial || r === reduced) { if (!initial && window.ScrollTrigger) ScrollTrigger.refresh(); return; }
@@ -466,7 +550,7 @@
     if (reduced && lenis) { lenis.destroy(); lenis = null; window.ZEED.lenis = null; scroll.y = window.scrollY; }
     if (hasGsap && window.ScrollTrigger) {
       ScrollTrigger.getAll().forEach((st) => { if (st.animation) { st.animation.progress(1); st.animation.kill(); } st.kill(); });
-      gsap.set('.say__l, .say__n, .row, .about__text > *, .contact__title, .sec-head .h2, .hero__name, .hero__im, .hero__row, .hero__tags, .xword span', { clearProps: 'transform,opacity,clipPath' });
+      gsap.set('.feat__media, .feat__fig, .feat__text > *, .row, .about__text > *, .contact__title, .sec-head .h2, .hero__name, .hero__im, .hero__row, .hero__tags, .xword span', { clearProps: 'transform,opacity,clipPath' });
       initScroll(); initLabels(); ScrollTrigger.refresh();
     }
   }
@@ -482,14 +566,11 @@
   }
 
   /* ---------------- boot ---------------- */
-  addEventListener('zeed:wall-failed', () => html.classList.add('no-wall'));
   applyLanguage(lang);
   applyA11y(true);
-  if (wall()) wall().scene({ id: 'face', kind: 'face' });
   initScroll();
   initLabels();
   requestAnimationFrame(loop);
   addEventListener('load', () => window.ScrollTrigger && ScrollTrigger.refresh());
   let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 250); });
 })();
-
