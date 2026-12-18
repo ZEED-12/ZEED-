@@ -116,16 +116,25 @@
             </div>
         </section>
 
-        <!-- ============ WORK ============ -->
-        <section class="work" id="work" data-ch="ch_work">
-            <div class="wrap sec-head sec-head--row">
-                <h2 class="h2 h2--xl"><span data-i18n="work_label">Selected work</span><span class="dot">.</span></h2>
-                <div class="sec-head__side">
-                    <p class="mono dim sec-head__note" data-i18n="work_note">Four projects, built end to end. Open any of them for the full story.</p>
+        <!-- ============ SAY: one sentence, the Z mark behind ============ -->
+        <section class="say" id="say" data-ch="ch_say">
+            <div class="wrap say__in">
+                <h2 class="say__t"><span class="say__w"><span class="say__l" data-i18n="say_1">Software that</span></span><span class="say__w"><span class="say__l" data-i18n="say_2">touches the</span></span><span class="say__w"><span class="say__l" data-i18n="say_3">real world.</span></span></h2>
+                <p class="say__n" data-i18n="say_note">AI tools, game engines and smart hardware, built end to end in Arabic and English.</p>
+            </div>
+        </section>
+
+        <!-- ============ WORK: the wall rebuilds itself into each project ============ -->
+        <section class="wk" id="work" data-ch="ch_work">
+            <div class="wk__stage">
+                <div class="wk__head">
+                    <h2 class="mono wk__h"><span data-i18n="work_label">Selected work</span></h2>
                     <p class="legend mono"><span><i class="disc disc--c"></i><span data-i18n="lg_code">Software</span></span><span><i class="disc disc--m"></i><span data-i18n="lg_hw">Hardware</span></span></p>
                 </div>
+                <div id="wk-items"></div>
+                <ol class="wk__dots" id="wk-dots" aria-label="Projects"></ol>
+                <a class="man__skip wk__skip" href="#archive"><span data-i18n="skip_ch">Skip</span> <span aria-hidden="true">↓</span></a>
             </div>
-            <div id="features"></div>
         </section>
 
         <!-- ============ ARCHIVE ============ -->
@@ -139,94 +148,6 @@
             </div>
         </section>
 
-        <!-- ============ LIVE EDITOR (sbwebdesign) ============ -->
-        <section class="editor theme-paper" id="editor" data-ch="ch_craft">
-            <div class="ed__stage">
-                <div class="ed__app">
-                    <div class="ed__bar mono" dir="ltr"><span class="ed__dots"><i></i><i></i><i></i></span><span>zeed.sys / manifesto.tsx</span><span class="ed__zoom" id="ed-zoom">100%</span></div>
-                    <div class="ed__body">
-                        <div class="ed__board">
-                            <div class="ed__frame" id="ed-frame">
-                                <span class="ed__label mono" dir="ltr">Headline</span>
-                                <p class="ed__text" id="ed-text"><span data-i18n="ed_a">Every line I ship</span> <span data-i18n="ed_b">is a decision,</span> <span class="ed__hl"><span data-i18n="ed_c">not an accident.</span><svg class="ed__scrib" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 60 4, 120 22, 180 10 S 270 6, 297 14" /></svg></span></p>
-                                <i class="hd hd--tl"></i><i class="hd hd--tr"></i><i class="hd hd--bl"></i><i class="hd hd--br"></i>
-                                <span class="ed__dim mono" id="ed-dim" dir="ltr">W 0 × H 0</span>
-                            </div>
-                            <span class="ed__cursor" id="ed-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><b>Zeed</b></span>
-                        </div>
-                        <aside class="ed__insp mono" dir="ltr" aria-hidden="true">
-                            <p class="ed__h">Typography</p>
-                            <div><span>Font</span><b id="ed-font">Satoshi</b></div>
-                            <div><span>Size</span><b id="ed-size">18</b></div>
-                            <div><span>Weight</span><b id="ed-weight">Light 300</b></div>
-                            <div><span>Tracking</span><b id="ed-track">0%</b></div>
-                            <div><span>Leading</span><b id="ed-lead">150%</b></div>
-                            <p class="ed__h">Fill</p>
-                            <div><span>Accent</span><b><i class="ed__sw" id="ed-sw"></i><em id="ed-col">#F4F5F7</em></b></div>
-                            <p class="ed__h">Export</p>
-                            <div><span>Status</span><b id="ed-status">Draft</b></div>
-                        </aside>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ MANIFESTO (pinned kinetic type) ============ -->
-        <section class="manifesto" id="manifesto" data-ch="ch_manifesto">
-            <div class="man__stage">
-                <a class="man__skip" href="#route"><span data-i18n="skip_ch">Skip</span> <span aria-hidden="true">↓</span></a>
-                <div class="man__f" data-f="1">
-                    <span class="mono dim man__n" dir="ltr">01 / 06</span>
-                    <span class="man__ghost" aria-hidden="true">IDEA</span>
-                    <h2 class="man__big"><span data-i18n="man_1a">I don't just</span><br><span data-i18n="man_1b">design it</span><span class="dot">.</span></h2>
-                    <span class="man__tag" dir="ltr" style="top:30%;left:24%;--d:0s">UI/UX</span><span class="man__tag" dir="ltr" style="top:64%;left:70%;--d:.15s">Figma-free</span>
-                </div>
-                <div class="man__f" data-f="2">
-                    <span class="mono dim man__n" dir="ltr">02 / 06</span>
-                    <h2 class="man__big" data-i18n="man_2">I wire it.</h2>
-                    <span class="man__tag" dir="ltr" style="top:34%;left:20%;--d:0s">Arduino</span><span class="man__tag" dir="ltr" style="top:62%;left:30%;--d:.12s">KiCad</span><span class="man__tag" dir="ltr" style="top:38%;left:74%;--d:.24s">C++</span>
-                </div>
-                <div class="man__f" data-f="3">
-                    <span class="mono dim man__n" dir="ltr">03 / 06</span>
-                    <h2 class="man__big" data-i18n="man_3">I train it.</h2>
-                    <span class="man__tag" dir="ltr" style="top:33%;left:18%;--d:0s">LoRA · 4 GB GPU</span><span class="man__tag" dir="ltr" style="top:64%;left:66%;--d:.12s">Whisper</span><span class="man__tag" dir="ltr" style="top:30%;left:72%;--d:.24s">SD 1.5</span>
-                </div>
-                <div class="man__f" data-f="4">
-                    <span class="mono dim man__n" dir="ltr">04 / 06</span>
-                    <h2 class="man__big"><span class="man__caret" dir="ltr">&gt;</span> <span data-i18n="man_4">I ship it.</span></h2>
-                    <span class="man__cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><b>Zeed</b></span>
-                    <span class="man__tag" dir="ltr" style="top:64%;left:24%;--d:.1s">Next.js</span><span class="man__tag" dir="ltr" style="top:30%;left:68%;--d:.2s">OpenGL</span>
-                </div>
-                <div class="man__f" data-f="5" data-light="1">
-                    <span class="mono man__n" dir="ltr">05 / 06</span>
-                    <p class="man__mono" data-i18n="man_5" data-scr>The machine learns</p>
-                </div>
-                <div class="man__f" data-f="6" data-light="1">
-                    <span class="mono man__n" dir="ltr">06 / 06</span>
-                    <p class="man__small" data-i18n="man_6a">And it</p>
-                    <h2 class="man__big man__huge"><span class="man__rise" data-i18n="man_6b">works.</span></h2>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ HOW I WORK (route) ============ -->
-        <section class="route" id="route" data-ch="ch_process">
-            <div class="route__stage">
-                <div class="wrap route__head">
-                    <h2 class="h2 h2--xl"><span data-i18n="route_title">How I work</span><span class="dot dot--ink">.</span></h2>
-                </div>
-                <div class="route__map">
-                    <svg class="route__svg" viewBox="0 0 1400 520" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="route__base" d="M-20 300 C 200 80, 360 470, 560 270 S 900 40, 1060 260 S 1300 470, 1420 190" />
-                        <path class="route__glow" id="route-path" d="M-20 300 C 200 80, 360 470, 560 270 S 900 40, 1060 260 S 1300 470, 1420 190" />
-                    </svg>
-                    <div class="route__node" data-at="0.2"><i></i><span class="mono" dir="ltr">01</span><h3 data-i18n="r1">Plan</h3><p data-i18n="r1d">System architecture design, database schema planning, and API spec definition.</p></div>
-                    <div class="route__node" data-at="0.52"><i></i><span class="mono" dir="ltr">02</span><h3 data-i18n="r2">Build</h3><p data-i18n="r2d">Writing clean, testable code using Agile methodologies and modern frameworks.</p></div>
-                    <div class="route__node" data-at="0.84"><i></i><span class="mono" dir="ltr">03</span><h3 data-i18n="r3">Deploy</h3><p data-i18n="r3d">Setting up CI/CD pipelines, containerization, and cloud infrastructure.</p></div>
-                </div>
-            </div>
-        </section>
-
         <!-- ============ WHAT I DO ============ -->
         <section class="doing theme-paper" id="doing" data-ch="ch_fields">
             <div class="wrap">
@@ -236,13 +157,13 @@
                     <p class="mono dim sec-head__note" data-i18n="do_note">Four fields, one habit: take it from idea to something that runs.</p>
                 </div>
                 <ul class="dlist">
-                    <li><button class="drow" type="button" data-open="sd"><span class="mono dim" dir="ltr"><i class="disc disc--c"></i>01</span><span class="drow__t" data-i18n="do1">AI tools &amp; agents</span><span class="drow__d" data-i18n="do1d">Voices, image generation, assistants that plan and act.</span><span class="mono dim drow__s" dir="ltr">LoRA · Whisper · Stable Diffusion · Groq</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
+                    <li><button class="drow" type="button" data-open="sd"><span class="mono dim" dir="ltr"><i class="disc disc--c"></i>01</span><span class="drow__t" data-i18n="do1">AI tools &amp; agents</span><span class="drow__d" data-i18n="do1d">Voices, image generation, assistants that plan and act.</span><span class="mono dim drow__s" dir="ltr">LoRA · Whisper · Stable Diffusion</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
                     <li><button class="drow" type="button" data-open="engine"><span class="mono dim" dir="ltr"><i class="disc disc--c"></i>02</span><span class="drow__t" data-i18n="do2">Game engines &amp; graphics</span><span class="drow__d" data-i18n="do2d">Rendering, physics and editors written from scratch.</span><span class="mono dim drow__s" dir="ltr">OpenGL · Python · C#</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
                     <li><button class="drow" type="button" data-open="tadwir"><span class="mono dim" dir="ltr"><i class="disc disc--m"></i>03</span><span class="drow__t" data-i18n="do3">Hardware &amp; kiosks</span><span class="drow__d" data-i18n="do3d">Devices with cameras, sensors and screens that people use.</span><span class="mono dim drow__s" dir="ltr">Arduino · KiCad · Computer vision</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
                     <li><button class="drow" type="button" data-open="boomah"><span class="mono dim" dir="ltr"><i class="disc disc--c"></i>04</span><span class="drow__t" data-i18n="do4">Web platforms</span><span class="drow__d" data-i18n="do4d">Products with accounts, dashboards and content — Arabic first.</span><span class="mono dim drow__s" dir="ltr">Next.js · UI/UX</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
                 </ul>
             </div>
-            <div class="tmarq" dir="ltr" aria-hidden="true"><div class="tmarq__track"><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Next.js</span><i>✦</i><span>OpenGL</span><i>✦</i><span>Arduino</span><i>✦</i><span>KiCad</span><i>✦</i><span>Stable Diffusion</span><i>✦</i><span>Whisper</span><i>✦</i><span>Groq</span><i>✦</i><span>LoRA</span><i>✦</i><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Next.js</span><i>✦</i><span>OpenGL</span><i>✦</i><span>Arduino</span><i>✦</i><span>KiCad</span><i>✦</i><span>Stable Diffusion</span><i>✦</i><span>Whisper</span><i>✦</i><span>Groq</span><i>✦</i><span>LoRA</span><i>✦</i></div></div>
+            <div class="tmarq" dir="ltr" aria-hidden="true"><div class="tmarq__track"><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Next.js</span><i>✦</i><span>OpenGL</span><i>✦</i><span>Arduino</span><i>✦</i><span>KiCad</span><i>✦</i><span>Stable Diffusion</span><i>✦</i><span>Whisper</span><i>✦</i><span>LoRA</span><i>✦</i><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Next.js</span><i>✦</i><span>OpenGL</span><i>✦</i><span>Arduino</span><i>✦</i><span>KiCad</span><i>✦</i><span>Stable Diffusion</span><i>✦</i><span>Whisper</span><i>✦</i><span>LoRA</span><i>✦</i></div></div>
         </section>
 
         <!-- ============ ABOUT ============ -->
@@ -323,11 +244,11 @@
         ]).then(([THREE, ec, rp, ub, sp]) => {
             window.__ZEED_THREE = { THREE, EffectComposer: ec.EffectComposer, RenderPass: rp.RenderPass, UnrealBloomPass: ub.UnrealBloomPass, ShaderPass: sp.ShaderPass };
             window.dispatchEvent(new Event('zeed:three'));
-        }).catch((e) => console.warn('[3d]', e)));
+        }).catch((e) => { console.warn('[3d]', e); window.dispatchEvent(new Event('zeed:wall-failed')); window.dispatchEvent(new Event('zeed:face-ready')); }));
         window.dispatchEvent(new Event('zeed:load3d-ready'));
     </script>
     <script src="assets/js/portrait-data.js"></script>
-    <script src="assets/js/face.js"></script>
+    <script src="assets/js/wall.js"></script>
     <script src="assets/js/site.js"></script>
 </body>
 
