@@ -25,10 +25,10 @@
       cover: { video: W + 'tadwir', poster: W + 'tadwir-poster.webp' },
       line: { en: 'A smart kiosk that gives old phones a second life.', ar: 'كشك ذكي يمنح الجوالات القديمة حياة ثانية.' },
       field: { en: 'Hardware · AI · Product', ar: 'عتاد · ذكاء اصطناعي · منتج' },
-      stack: 'Python · Arduino · Computer vision · Claude API · Telegram',
+      stack: 'Python · Arduino · Computer vision',
       body: {
-        en: 'Tadwir receives used devices for recycling. It runs a cable diagnostic, guides the customer to photograph the device, sends the photos to Claude for a condition report, prices the device on the spot, then pays out or donates the value. Every session ends with a digital receipt, and every order reaches the owner as an Excel report over Telegram. Below: the intro film, the kiosk interface, and the first neon version.',
-        ar: 'يستقبل تدوير الأجهزة المستعملة لإعادة تدويرها: يفحصها بالسلك، ويرشد العميل لتصويرها، ويرسل الصور إلى Claude ليكتب تقرير الحالة، ويسعّر الجهاز في لحظته، ثم يحوّل القيمة أو يتبرّع بها. تنتهي كل جلسة بإيصال رقمي، ويصل كل طلب إلى المالك كملف Excel عبر Telegram. في الأسفل: الفيلم التعريفي، وواجهة الكشك، والإصدار الأول بتصميم النيون.'
+        en: 'Tadwir receives used devices for recycling. It runs a cable diagnostic, guides the customer to photograph the device, an AI model reads the photos and writes a condition report, the device is priced on the spot, then pays out or donates the value. Every session ends with a digital receipt, and every order reaches the owner as an Excel report. Below: the intro film, the kiosk interface, and the first neon version.',
+        ar: 'يستقبل تدوير الأجهزة المستعملة لإعادة تدويرها: يفحصها بالسلك، ويرشد العميل لتصويرها، ويقرأ نموذج ذكاء اصطناعي الصور ويكتب تقرير الحالة، ويسعّر الجهاز في لحظته، ثم يحوّل القيمة أو يتبرّع بها. تنتهي كل جلسة بإيصال رقمي، ويصل كل طلب إلى المالك كملف Excel. في الأسفل: الفيلم التعريفي، وواجهة الكشك، والإصدار الأول بتصميم النيون.'
       },
       media: [{ video: W + 'tadwir', poster: W + 'tadwir-poster.webp', wide: 1 }, W + 'tadwir-welcome.webp', W + 'tadwir-camera.webp', W + 'tadwir-scan.webp', W + 'tadwir-value.webp', W + 'tadwir-payout.webp', W + 'tadwir-receipt.webp', { img: W + 'tadwir-v1.webp', wide: 1 }, W + 'tadwir-v1-receipt.webp', 'assets/img/tadwir.webp']
     },
@@ -79,8 +79,8 @@
   };
   const discs = (id) => STATS[id].d.split('').map((k) => `<i class="disc disc--${k}"></i>`).join('');
   const ARCHIVE = [
-    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, img: W + 'jarvis.webp', stack: 'Python · Groq · Whisper',
-      desc: { en: 'A desktop AI agent that speaks Saudi Arabic — Groq LPUs, speech-to-text in about 150 ms, and tools it can run.', ar: 'عميل ذكي لسطح المكتب يتكلّم باللهجة السعودية — معالجات Groq، وتفريغ صوتي في نحو 150 ملي ثانية، وأدوات ينفّذها.' } },
+    { id: 'jarvis', name: { en: 'Jarvis Pro', ar: 'جارفيس' }, img: W + 'jarvis.webp', stack: 'Python · Whisper · Voice',
+      desc: { en: 'A desktop AI agent that speaks Saudi Arabic — speech-to-text in about 150 ms, and tools it can run.', ar: 'عميل ذكي لسطح المكتب يتكلّم باللهجة السعودية — تفريغ صوتي في نحو 150 ملي ثانية، وأدوات ينفّذها.' } },
     { id: 'tts', name: { en: 'Arabic TTS Studio', ar: 'استوديو الصوت العربي' }, stack: 'Python · PEFT · LoRA',
       desc: { en: 'Text-to-speech and voice cloning for Arabic, fine-tuned with LoRA on a 4 GB GPU.', ar: 'تحويل النص إلى كلام واستنساخ الأصوات بالعربية، بضبط LoRA على بطاقة رسوميات 4 جيجابايت.' } },
     { id: 'conrah', name: { en: 'Conrah AI', ar: 'Conrah AI' }, img: 'assets/img/ai.webp', stack: 'Python · local LLM',
