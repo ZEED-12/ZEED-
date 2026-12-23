@@ -1,334 +1,123 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-ink="b">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Zeed Al-Subaie</title>
-    <meta name="description" content="Zeed Al-Subaie — software engineer. AI tools, game engines and smart hardware.">
-    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Zeed Al-Subaie builds software, engines and machines. Sail through the work.">
+    <meta property="og:title" content="Zeed Al-Subaie">
+    <meta property="og:description" content="I build software, engines and machines. Sail through them.">
+    <meta property="og:image" content="https://zeed.is-a.dev/assets/img/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#5AC5F1">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.9 -1.02 1.8 2.04'%3E%3Cpath fill='%235AC5F1' d='M0 -1L.537 -.69L-.74 -.36L.15 -.3L-.866 .4L-.866 -.5Z'/%3E%3Cpath fill='%23ED1C84' d='M0 1L-.537 .69L.74 .36L-.15 .3L.866 -.4L.866 .5Z'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Alexandria:wght@300..800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/sea.css">
 </head>
 
 <body class="is-locked">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <symbol id="mark" viewBox="-0.9 -1.02 1.8 2.04">
-            <path fill="#5AC5F1" d="M0 -1L.537 -.69L-.74 -.36L.15 -.3L-.866 .4L-.866 -.5Z" />
-            <path fill="#ED1C84" d="M0 1L-.537 .69L.74 .36L-.15 .3L.866 -.4L.866 .5Z" />
-        </symbol>
-        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></symbol>
-        <symbol id="i-insta" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" /></symbol>
-        <symbol id="i-tiktok" viewBox="0 0 448 512"><path d="M448 209.9a210.1 210.1 0 0 1 -122.8-39.3V349.4A162.6 162.6 0 1 1 185 188.3V278.2a74.6 74.6 0 1 0 52.2 71.2V0l88 0a121.2 121.2 0 0 0 1.9 22.2h0A122.2 122.2 0 0 0 381 102.4a121.4 121.4 0 0 0 67 20.1z" /></symbol>
+        <symbol id="mark" viewBox="-0.9 -1.02 1.8 2.04"><path d="M0 -1L.537 -.69L-.74 -.36L.15 -.3L-.866 .4L-.866 -.5Z" /><path d="M0 1L-.537 .69L.74 .36L-.15 .3L.866 -.4L.866 .5Z" /></symbol>
+        <symbol id="i-boat" viewBox="0 0 32 20"><path d="M2 11h28l-4 7H7z M12 3h6v6h-6z M20 5l5 4h-5z" /></symbol>
+        <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.4" r="2.2" /><path d="M4 8.6 12 10l8-1.4M12 10v5l-3.6 6M12 15l3.6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
     </svg>
+    <a class="skip" href="#work" data-i="skip">Skip to the work</a>
 
-    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-    <canvas id="face" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="vframe" aria-hidden="true">
-        <i class="vframe__c vframe__c--tl"></i><i class="vframe__c vframe__c--tr"></i><i class="vframe__c vframe__c--bl"></i><i class="vframe__c vframe__c--br"></i>
-        <span class="mono vframe__ch" dir="ltr"><b id="ch-n">01 / 09</b><span id="ch-name">Intro</span></span>
-        <span class="mono vframe__xy" id="xy" dir="ltr">X 0000 &nbsp;Y 0000</span>
-        <span class="mono vframe__tc" id="tc" dir="ltr">00:00:00:00</span>
-    </div>
-    <div class="progress" aria-hidden="true"><i id="progress"></i></div>
-    <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span id="cursor-label"></span></div><div class="cursor__dot"></div><span class="cursor__you" data-i18n="you">You</span></div>
-    <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+    <!-- back to front: sky, name, sea, words -->
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="name" id="name" aria-hidden="true"><span class="name__en"><b>ZE</b><b>ED</b></span><span class="name__ar" lang="ar">زيـــــد</span></div>
+    <canvas id="sea" aria-hidden="true"></canvas>
 
-    <!-- ============ GATE ============ -->
-    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-        <div class="gate__inner">
-            <canvas class="gate__dots" id="gate-dots" width="240" height="264" aria-hidden="true"></canvas>
-            <div class="gate__count" aria-live="polite"><span id="gate-count">00</span></div>
-            <div class="gate__bar"><i id="gate-bar"></i></div>
-            <p class="mono dim" data-i18n="gate_loading">Loading</p>
-            <div class="gate__choice" id="gate-choice">
-                <h2 class="gate__title" id="gate-title" data-i18n="gate_title">Best experienced with sound</h2>
-                <div class="gate__buttons">
-                    <button class="btn btn--light" id="enter-sound" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-i18n="gate_sound">Enter with sound</span></button>
-                    <button class="btn" id="enter-silent" type="button"><span data-i18n="gate_silent">Enter in silence</span></button>
-                </div>
-                <div class="gate__langs" role="group" aria-label="Language">
-                    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-                    <button type="button" data-set-lang="ar" aria-pressed="false" lang="ar">عربي</button>
-                </div>
-                <p class="mono dim small" data-i18n="gate_note">Soundtrack: No Time for Caution — Hans Zimmer.</p>
-            </div>
-        </div>
-    </div>
-    <div class="curtain" id="curtain" aria-hidden="true"></div>
-
-    <!-- ============ HEADER ============ -->
-    <header class="header" id="header">
-        <a class="brand" href="#top" aria-label="Zeed Al-Subaie — home">
-            <svg aria-hidden="true"><use href="#mark" /></svg>
-            <span class="mono" data-i18n="top_title">Software engineer</span>
-        </a>
-        <nav class="nav" aria-label="Primary">
-            <a href="#work" data-i18n="nav_work">Work</a>
-            <a href="#about" data-i18n="nav_about">About</a>
-            <a href="#contact" data-i18n="nav_contact">Contact</a>
-        </nav>
-        <div class="header__actions">
-            <button class="pill a11y-btn" id="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" data-i18n-aria="a11y_aria" aria-label="Accessibility settings">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2" /><path d="M4.5 8.5 12 10l7.5-1.5M12 10v5l-3.5 6M12 15l3.5 6" /></svg><span class="sound__txt" data-i18n="a11y">Access</span>
-            </button>
-            <button class="pill sound" type="button" aria-pressed="false" data-i18n-aria="sound_aria" aria-label="Toggle soundtrack">
-                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__txt" data-sound-state>Sound off</span>
-            </button>
-            <button class="pill" id="lang-btn" type="button" data-i18n-aria="lang_aria" aria-label="Switch to Arabic"><span data-i18n="lang_label">عربي</span></button>
+    <header class="top" id="top-bar">
+        <a class="top__mark" href="#top" aria-label="Zeed Al-Subaie"><svg aria-hidden="true"><use href="#mark" /></svg></a>
+        <nav class="top__nav" data-ia="nav" aria-label="Main"><a href="#work" data-i="work">Work</a><a href="#about" data-i="about">About</a><a href="#contact" data-i="contact">Contact</a></nav>
+        <div class="top__tools">
+            <button type="button" id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-txt">Music off</span></button>
+            <button type="button" id="lang" lang="ar">عربي</button>
+            <button type="button" class="icon" id="access" aria-expanded="false" aria-controls="panel" data-ia="access" aria-label="Display settings"><svg aria-hidden="true"><use href="#i-access" /></svg></button>
         </div>
     </header>
+    <div class="panel" id="panel" role="dialog" aria-labelledby="panel-t" hidden>
+        <p id="panel-t" data-i="access">Display settings</p>
+        <label><span data-i="a_motion">Less motion</span><input type="checkbox" data-a="motion"></label>
+        <label><span data-i="a_pause">Pause the sea</span><input type="checkbox" data-a="pause"></label>
+        <label><span data-i="a_big">Larger text</span><input type="checkbox" data-a="big"></label>
+        <label><span data-i="a_solid">Solid background behind text</span><input type="checkbox" data-a="solid"></label>
+    </div>
 
-    <div class="a11y" id="a11y-panel" role="dialog" aria-labelledby="a11y-title" hidden>
-        <p class="a11y__t" id="a11y-title" data-i18n="a11y_title">Accessibility</p>
-        <label class="a11y__o"><span data-i18n="a11y_motion">Reduce motion</span><input type="checkbox" data-a11y="motion"></label>
-        <label class="a11y__o"><span data-i18n="a11y_face">Pause the 3D face</span><input type="checkbox" data-a11y="face"></label>
-        <label class="a11y__o"><span data-i18n="a11y_big">Larger text</span><input type="checkbox" data-a11y="big"></label>
-        <label class="a11y__o"><span data-i18n="a11y_contrast">Higher contrast</span><input type="checkbox" data-a11y="contrast"></label>
-        <label class="a11y__o"><span data-i18n="a11y_links">Underline links</span><input type="checkbox" data-a11y="links"></label>
-        <button class="a11y__reset" id="a11y-reset" type="button" data-i18n="a11y_reset">Reset</button>
+    <!-- the entrance is the poster itself -->
+    <div class="gate" id="gate">
+        <p data-i="gate">Best with music</p>
+        <div><button class="btn btn--fill" id="go-music" type="button" data-i="go_music">Sail with music</button><button class="btn" id="go-quiet" type="button" data-i="go_quiet">Sail quietly</button></div>
     </div>
 
     <main id="main">
-        <!-- ============ HERO: me + my work ============ -->
-        <section class="hero" id="top" data-ch="ch_intro">
-            <span class="ghost-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><b>Zeed</b></span>
-            <ul class="hero__tags mono" aria-label="Fields">
-                <li data-i18n="tag_ai">AI tools</li><li data-i18n="tag_engines">Game engines</li><li data-i18n="tag_hw">Hardware</li>
-            </ul>
-            <div class="hero__left">
-                <span class="hero__im" data-i18n="hero_im">I'm</span>
-                <h1 class="hero__name"><span class="line"><span data-i18n="hero_full">Zeed Al-Subaie</span></span></h1>
-                <div class="hero__row">
-                    <p class="hero__intro" data-i18n="hero_intro">Software engineer building AI tools, game engines and smart hardware.</p>
-                    <div class="hero__btns">
-                        <a class="btn btn--sq" href="#work"><span data-i18n="see_work">See the work</span> ↓</a>
-                        <a class="btn btn--sq btn--ghost" href="#about"><span data-i18n="nav_about">About</span></a>
-                    </div>
-                </div>
-            </div>
+        <section class="ch ch--hero" id="top" data-sky="cyan" data-ink="b">
+            <div class="hero"><h1 data-i="h_name">Zeed Al-Subaie</h1><p data-i="h_line">I build software, engines and machines. Scroll to sail through them.</p></div>
         </section>
 
-        <!-- ============ WORK ============ -->
-        <section class="work" id="work" data-ch="ch_work">
-            <div class="wrap sec-head sec-head--row">
-                <h2 class="h2 h2--xl"><span data-i18n="work_label">Selected work</span><span class="dot">.</span></h2>
-                <div class="sec-head__side">
-                    <p class="mono dim sec-head__note" data-i18n="work_note">Four projects, built end to end. Open any of them for the full story.</p>
-                    <p class="legend mono"><span><i class="disc disc--c"></i><span data-i18n="lg_code">Software</span></span><span><i class="disc disc--m"></i><span data-i18n="lg_hw">Hardware</span></span></p>
-                </div>
-            </div>
-            <div id="features"></div>
+        <section class="ch" id="work" data-sky="cyan" data-ink="b">
+            <div class="txt"><h2 data-i="t_h">Tadwir</h2><p data-i="t_p"></p><ul class="facts" data-facts="tadwir"></ul><button class="btn btn--fill" type="button" data-open="tadwir" data-i="t_b">Look inside Tadwir</button></div>
         </section>
 
-        <!-- ============ ARCHIVE ============ -->
-        <section class="archive" id="archive" data-ch="ch_archive">
-            <div class="wrap">
-                <div class="sec-head">
-                    <span class="mono accent-c" data-i18n="archive_label">Archive</span>
-                    <h2 class="h2" data-i18n="archive_title">More experiments</h2>
-                </div>
-                <ul class="rows" id="rows"></ul>
-            </div>
+        <section class="ch" id="engine" data-sky="black" data-ink="w">
+            <div class="txt"><h2 data-i="e_h">Boomah Engine</h2><p data-i="e_p"></p><ul class="facts" data-facts="engine"></ul><button class="btn btn--fill" type="button" data-open="engine" data-i="e_b">See the engine</button></div>
         </section>
 
-        <!-- ============ LIVE EDITOR (sbwebdesign) ============ -->
-        <section class="editor theme-paper" id="editor" data-ch="ch_craft">
-            <div class="ed__stage">
-                <div class="ed__app">
-                    <div class="ed__bar mono" dir="ltr"><span class="ed__dots"><i></i><i></i><i></i></span><span>zeed.sys / manifesto.tsx</span><span class="ed__zoom" id="ed-zoom">100%</span></div>
-                    <div class="ed__body">
-                        <div class="ed__board">
-                            <div class="ed__frame" id="ed-frame">
-                                <span class="ed__label mono" dir="ltr">Headline</span>
-                                <p class="ed__text" id="ed-text"><span data-i18n="ed_a">Every line I ship</span> <span data-i18n="ed_b">is a decision,</span> <span class="ed__hl"><span data-i18n="ed_c">not an accident.</span><svg class="ed__scrib" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 60 4, 120 22, 180 10 S 270 6, 297 14" /></svg></span></p>
-                                <i class="hd hd--tl"></i><i class="hd hd--tr"></i><i class="hd hd--bl"></i><i class="hd hd--br"></i>
-                                <span class="ed__dim mono" id="ed-dim" dir="ltr">W 0 × H 0</span>
-                            </div>
-                            <span class="ed__cursor" id="ed-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><b>Zeed</b></span>
-                        </div>
-                        <aside class="ed__insp mono" dir="ltr" aria-hidden="true">
-                            <p class="ed__h">Typography</p>
-                            <div><span>Font</span><b id="ed-font">Satoshi</b></div>
-                            <div><span>Size</span><b id="ed-size">18</b></div>
-                            <div><span>Weight</span><b id="ed-weight">Light 300</b></div>
-                            <div><span>Tracking</span><b id="ed-track">0%</b></div>
-                            <div><span>Leading</span><b id="ed-lead">150%</b></div>
-                            <p class="ed__h">Fill</p>
-                            <div><span>Accent</span><b><i class="ed__sw" id="ed-sw"></i><em id="ed-col">#F4F5F7</em></b></div>
-                            <p class="ed__h">Export</p>
-                            <div><span>Status</span><b id="ed-status">Draft</b></div>
-                        </aside>
-                    </div>
-                </div>
-            </div>
+        <section class="ch" id="boomah" data-sky="white" data-ink="b">
+            <div class="txt"><h2 data-i="b_h">Boomah</h2><p data-i="b_p"></p><ul class="facts" data-facts="boomah"></ul><button class="btn btn--fill" type="button" data-open="boomah" data-i="b_b">Read about Boomah</button></div>
         </section>
 
-        <!-- ============ MANIFESTO (pinned kinetic type) ============ -->
-        <section class="manifesto" id="manifesto" data-ch="ch_manifesto">
-            <div class="man__stage">
-                <a class="man__skip" href="#route"><span data-i18n="skip_ch">Skip</span> <span aria-hidden="true">↓</span></a>
-                <div class="man__f" data-f="1">
-                    <span class="mono dim man__n" dir="ltr">01 / 06</span>
-                    <span class="man__ghost" aria-hidden="true">IDEA</span>
-                    <h2 class="man__big"><span data-i18n="man_1a">I don't just</span><br><span data-i18n="man_1b">design it</span><span class="dot">.</span></h2>
-                    <span class="man__tag" dir="ltr" style="top:30%;left:24%;--d:0s">UI/UX</span><span class="man__tag" dir="ltr" style="top:64%;left:70%;--d:.15s">Figma-free</span>
-                </div>
-                <div class="man__f" data-f="2">
-                    <span class="mono dim man__n" dir="ltr">02 / 06</span>
-                    <h2 class="man__big" data-i18n="man_2">I wire it.</h2>
-                    <span class="man__tag" dir="ltr" style="top:34%;left:20%;--d:0s">Arduino</span><span class="man__tag" dir="ltr" style="top:62%;left:30%;--d:.12s">KiCad</span><span class="man__tag" dir="ltr" style="top:38%;left:74%;--d:.24s">C++</span>
-                </div>
-                <div class="man__f" data-f="3">
-                    <span class="mono dim man__n" dir="ltr">03 / 06</span>
-                    <h2 class="man__big" data-i18n="man_3">I train it.</h2>
-                    <span class="man__tag" dir="ltr" style="top:33%;left:18%;--d:0s">LoRA · 4 GB GPU</span><span class="man__tag" dir="ltr" style="top:64%;left:66%;--d:.12s">Whisper</span><span class="man__tag" dir="ltr" style="top:30%;left:72%;--d:.24s">SD 1.5</span>
-                </div>
-                <div class="man__f" data-f="4">
-                    <span class="mono dim man__n" dir="ltr">04 / 06</span>
-                    <h2 class="man__big"><span class="man__caret" dir="ltr">&gt;</span> <span data-i18n="man_4">I ship it.</span></h2>
-                    <span class="man__cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><b>Zeed</b></span>
-                    <span class="man__tag" dir="ltr" style="top:64%;left:24%;--d:.1s">Next.js</span><span class="man__tag" dir="ltr" style="top:30%;left:68%;--d:.2s">OpenGL</span>
-                </div>
-                <div class="man__f" data-f="5" data-light="1">
-                    <span class="mono man__n" dir="ltr">05 / 06</span>
-                    <p class="man__mono" data-i18n="man_5" data-scr>The machine learns</p>
-                </div>
-                <div class="man__f" data-f="6" data-light="1">
-                    <span class="mono man__n" dir="ltr">06 / 06</span>
-                    <p class="man__small" data-i18n="man_6a">And it</p>
-                    <h2 class="man__big man__huge"><span class="man__rise" data-i18n="man_6b">works.</span></h2>
-                </div>
-            </div>
+        <section class="ch" id="station" data-sky="magenta" data-ink="b">
+            <div class="txt"><h2 data-i="s_h">SD Image Station</h2><p data-i="s_p"></p><ul class="facts" data-facts="sd"></ul><button class="btn btn--fill" type="button" data-open="sd" data-i="s_b">Open the gallery</button></div>
         </section>
 
-        <!-- ============ HOW I WORK (route) ============ -->
-        <section class="route" id="route" data-ch="ch_process">
-            <div class="route__stage">
-                <div class="wrap route__head">
-                    <h2 class="h2 h2--xl"><span data-i18n="route_title">How I work</span><span class="dot dot--ink">.</span></h2>
-                </div>
-                <div class="route__map">
-                    <svg class="route__svg" viewBox="0 0 1400 520" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="route__base" d="M-20 300 C 200 80, 360 470, 560 270 S 900 40, 1060 260 S 1300 470, 1420 190" />
-                        <path class="route__glow" id="route-path" d="M-20 300 C 200 80, 360 470, 560 270 S 900 40, 1060 260 S 1300 470, 1420 190" />
-                    </svg>
-                    <div class="route__node" data-at="0.2"><i></i><span class="mono" dir="ltr">01</span><h3 data-i18n="r1">Plan</h3><p data-i18n="r1d">System architecture design, database schema planning, and how the pieces talk to each other.</p></div>
-                    <div class="route__node" data-at="0.52"><i></i><span class="mono" dir="ltr">02</span><h3 data-i18n="r2">Build</h3><p data-i18n="r2d">Writing clean, testable code using Agile methodologies and modern frameworks.</p></div>
-                    <div class="route__node" data-at="0.84"><i></i><span class="mono" dir="ltr">03</span><h3 data-i18n="r3">Deploy</h3><p data-i18n="r3d">Setting up CI/CD pipelines, containerization, and cloud infrastructure.</p></div>
-                </div>
-            </div>
+        <section class="ch" id="more" data-sky="black" data-ink="w">
+            <div class="txt txt--list"><h2 data-i="m_h">More builds</h2><ul class="list" id="list"></ul></div>
         </section>
 
-        <!-- ============ WHAT I DO ============ -->
-        <section class="doing theme-paper" id="doing" data-ch="ch_fields">
-            <div class="wrap">
-                <p class="xword" data-i18n-aria="x_aria" aria-label="Code and hardware"><span class="xword__a" data-i18n="x_code">Code</span><span class="xword__x" aria-hidden="true">×</span><span class="xword__b" data-i18n="x_hw">Hardware</span></p>
-                <div class="sec-head sec-head--row">
-                    <h2 class="h2 h2--xl"><span data-i18n="do_title">What I do</span><span class="dot">.</span></h2>
-                    <p class="mono dim sec-head__note" data-i18n="do_note">Four fields, one habit: take it from idea to something that runs.</p>
-                </div>
-                <ul class="dlist">
-                    <li><button class="drow" type="button" data-open="sd"><span class="mono dim" dir="ltr"><i class="disc disc--c"></i>01</span><span class="drow__t" data-i18n="do1">AI tools &amp; agents</span><span class="drow__d" data-i18n="do1d">Voices, image generation, assistants that plan and act.</span><span class="mono dim drow__s" dir="ltr">LoRA · Whisper · Stable Diffusion</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
-                    <li><button class="drow" type="button" data-open="engine"><span class="mono dim" dir="ltr"><i class="disc disc--c"></i>02</span><span class="drow__t" data-i18n="do2">Game engines &amp; graphics</span><span class="drow__d" data-i18n="do2d">Rendering, physics and editors written from scratch.</span><span class="mono dim drow__s" dir="ltr">OpenGL · Python · C#</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
-                    <li><button class="drow" type="button" data-open="tadwir"><span class="mono dim" dir="ltr"><i class="disc disc--m"></i>03</span><span class="drow__t" data-i18n="do3">Hardware &amp; kiosks</span><span class="drow__d" data-i18n="do3d">Devices with cameras, sensors and screens that people use.</span><span class="mono dim drow__s" dir="ltr">Arduino · KiCad · Computer vision</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
-                    <li><button class="drow" type="button" data-open="boomah"><span class="mono dim" dir="ltr"><i class="disc disc--c"></i>04</span><span class="drow__t" data-i18n="do4">Web platforms</span><span class="drow__d" data-i18n="do4d">Products with accounts, dashboards and content — Arabic first.</span><span class="mono dim drow__s" dir="ltr">Next.js · UI/UX</span><span class="drow__a" aria-hidden="true">↗</span></button></li>
-                </ul>
-            </div>
-            <div class="tmarq" dir="ltr" aria-hidden="true"><div class="tmarq__track"><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Next.js</span><i>✦</i><span>OpenGL</span><i>✦</i><span>Arduino</span><i>✦</i><span>KiCad</span><i>✦</i><span>Stable Diffusion</span><i>✦</i><span>Whisper</span><i>✦</i><span>LoRA</span><i>✦</i><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Next.js</span><i>✦</i><span>OpenGL</span><i>✦</i><span>Arduino</span><i>✦</i><span>KiCad</span><i>✦</i><span>Stable Diffusion</span><i>✦</i><span>Whisper</span><i>✦</i><span>LoRA</span><i>✦</i></div></div>
+        <section class="ch" id="about" data-sky="cyan" data-ink="b">
+            <div class="txt"><h2 data-i="a_h">Hello, I'm Zeed.</h2><p data-i="a_p"></p><p data-i="a_p2"></p><dl class="who"><div><dt data-i="w_study">Studying</dt><dd data-i="w_study_v"></dd></div><div><dt data-i="w_years">Building for</dt><dd data-i="w_years_v"></dd></div><div><dt data-i="w_tools">Tools</dt><dd data-i="w_tools_v"></dd></div></dl></div>
         </section>
 
-        <!-- ============ ABOUT ============ -->
-        <section class="about theme-paper" id="about" data-ch="ch_about">
-            <div class="wrap about__grid">
-                <div class="about__text">
-                    <span class="mono accent-c" data-i18n="about_label">About</span>
-                    <h2 class="h2" data-i18n="about_title">Hello, I'm Zeed.</h2>
-                    <p class="lead" data-i18n="about_p1">I architect and build robust, high-performance applications.</p>
-                    <p class="lead dim" data-i18n="about_p2">Most of what I make lives where software meets the real world.</p>
-                    <div class="counts" dir="ltr">
-                        <div><b data-count-to="3" data-suffix="+">0</b><span class="mono dim" data-i18n="exp">years of experience</span></div>
-                        <div><b data-count-to="11" data-pad="2">00</b><span class="mono dim" data-i18n="count_projects">projects</span></div>
-                        <div><b data-count-to="8" data-pad="2">00</b><span class="mono dim" data-i18n="count_tools">tools</span></div>
-                    </div>
-                    <dl class="facts">
-                        <div><dt class="mono dim" data-i18n="edu_label">Education</dt><dd><span data-i18n="edu_title">Unmanned Aircraft Systems</span><small><span data-i18n="edu_school">Tuwaiq Academy</span> · 2026</small></dd></div>
-                    </dl>
-                    <span class="mono dim" data-i18n="stack_label">Tools I use</span>
-                    <ul class="chips" dir="ltr">
-                        <li>Python</li><li>C#</li><li>C++</li><li>JavaScript · Next.js</li><li>OpenGL</li><li>Arduino</li><li>KiCad</li><li>UI/UX</li>
-                    </ul>
-                </div>
-            </div>
+        <section class="ch ch--end" id="contact" data-sky="black" data-ink="w">
+            <div class="txt"><h2 data-i="c_h">Let's build something.</h2><p data-i="c_p"></p>
+                <ul class="links">
+                    <li><a href="https://instagram.com/zeed_jdbl" target="_blank" rel="noopener"><span>Instagram</span><b dir="ltr">@zeed_jdbl</b></a></li>
+                    <li><a href="https://tiktok.com/@jdbl" target="_blank" rel="noopener"><span>TikTok</span><b dir="ltr">@jdbl</b></a></li>
+                    <li><a href="https://instagram.com/tadwir.sc" target="_blank" rel="noopener"><span data-i="t_h">Tadwir</span><b dir="ltr">@tadwir.sc</b></a></li>
+                </ul><a class="again" href="#top" data-i="again">Sail again from the start</a></div>
         </section>
     </main>
 
-    <!-- ============ CONTACT ============ -->
-    <footer class="contact" id="contact" data-ch="ch_contact">
-        <div class="wrap">
-            <span class="mono accent-c" data-i18n="contact_label">Contact</span>
-            <h2 class="contact__title"><span data-i18n="sig_1">Next build:</span><br><span data-i18n="sig_2">yours</span><span class="dot">.</span></h2>
-            <div class="badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ" data-i18n="badge">SAY HELLO ✦ LET'S BUILD ✦ SAY HELLO ✦ LET'S BUILD ✦</textPath></text></svg><svg class="badge__mark"><use href="#mark"/></svg></div>
-            <p class="lead dim" data-i18n="contact_note">Ideas, questions or just to talk tech — I'm around.</p>
-            <div class="socials">
-                <a href="https://instagram.com/zeed_jdbl" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta" /></svg><span dir="ltr">@zeed_jdbl</span><svg class="arr" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-                <a href="https://tiktok.com/@jdbl" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok" /></svg><span dir="ltr">@jdbl</span><svg class="arr" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-                <a href="https://instagram.com/tadwir.sc" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta" /></svg><span dir="ltr">@tadwir.sc</span><svg class="arr" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-            </div>
-            <p class="sig__name" aria-hidden="true"><span data-i18n="hero_full">Zeed Al-Subaie</span><span class="dot">.</span></p>
-            <div class="contact__foot mono dim"><span data-i18n="rights">© 2026 Zeed Al-Subaie</span><a href="#top"><span data-i18n="back_top">Back to top</span> ↑</a></div>
-        </div>
-    </footer>
+    <nav class="route" id="route" data-ia="route" aria-label="Route"><span class="route__line"><i id="route-done"></i></span><ol id="route-stops"></ol><svg class="route__boat" id="route-boat" aria-hidden="true"><use href="#i-boat" /></svg></nav>
 
-    <!-- ============ CASE STUDY ============ -->
-    <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
-        <div class="case__scroll" id="case-scroll" data-lenis-prevent>
-            <button class="pill case__close" id="case-close" type="button" data-i18n="close">Close</button>
-            <div class="wrap case__head">
-                <span class="mono accent-c" id="case-num"></span>
-                <h2 class="case__title" id="case-title"></h2>
-                <p class="lead" id="case-line"></p>
-                <dl class="case__facts" id="case-facts"></dl>
-                <p class="case__body dim" id="case-body"></p>
-            </div>
-            <div class="wrap case__media" id="case-media"></div>
+    <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-t" hidden>
+        <div class="case__in" id="case-in" data-lenis-prevent>
+            <button class="btn case__x" id="case-x" type="button" data-i="close">Close</button>
+            <h2 id="case-t"></h2><p class="case__line" id="case-l"></p>
+            <div class="case__cols"><p id="case-b"></p><dl id="case-f"></dl></div>
+            <div class="case__media" id="case-m"></div>
         </div>
     </div>
 
-    <audio id="bgm" preload="auto" loop playsinline>
-        <source src="audio/no-time-for-caution.webm" type="audio/webm; codecs=opus">
-        <source src="audio/no-time-for-caution.m4a" type="audio/mp4">
-    </audio>
+    <audio id="bgm" preload="none" loop><source src="audio/no-time-for-caution.webm" type="audio/webm; codecs=opus"><source src="audio/no-time-for-caution.m4a" type="audio/mp4"></audio>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script src="assets/js/i18n.js"></script>
+    <script src="assets/vendor/lenis.min.js"></script>
     <script src="assets/js/audio-envelope.js"></script>
-    <script type="module">
-        // three.js is fetched on the first interaction (or on entering), never before first paint
-        window.__ZEED_LOAD3D = () => window.__ZEED_3D || (window.__ZEED_3D = Promise.all([
-            import('three'),
-            import('three/addons/postprocessing/EffectComposer.js'),
-            import('three/addons/postprocessing/RenderPass.js'),
-            import('three/addons/postprocessing/UnrealBloomPass.js'),
-            import('three/addons/postprocessing/ShaderPass.js')
-        ]).then(([THREE, ec, rp, ub, sp]) => {
-            window.__ZEED_THREE = { THREE, EffectComposer: ec.EffectComposer, RenderPass: rp.RenderPass, UnrealBloomPass: ub.UnrealBloomPass, ShaderPass: sp.ShaderPass };
-            window.dispatchEvent(new Event('zeed:three'));
-        }).catch((e) => console.warn('[3d]', e)));
-        window.dispatchEvent(new Event('zeed:load3d-ready'));
-    </script>
     <script src="assets/js/portrait-data.js"></script>
-    <script src="assets/js/face.js"></script>
-    <script src="assets/js/site.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/sea.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script type="module">
+        // opened from disk, browsers block local modules: use the CDN copy there
+        const src = location.protocol === 'file:' ? 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js' : new URL('assets/vendor/three.module.min.js', location.href).href;
+        try { window.ZEEDSea = window.ZEED_BUILD_SEA(await import(src)); } catch (e) { console.warn('[sea]', e); document.documentElement.classList.add('no-sea'); }
+        window.dispatchEvent(new Event('zeed:sea-built'));
+    </script>
 </body>
 
 </html>
