@@ -5,31 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Zeed Al-Subaie</title>
-    <meta name="description" content="Zeed Al-Subaie builds software, engines and machines. Sail through the work.">
+    <meta name="description" content="Zeed Al-Subaie builds software, engines and machines. See the work go from ink to solid.">
     <meta property="og:title" content="Zeed Al-Subaie">
-    <meta property="og:description" content="I build software, engines and machines. Sail through them.">
+    <meta property="og:description" content="I build software, engines and machines. Move closer.">
     <meta property="og:image" content="https://zeed.is-a.dev/assets/img/share.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#5AC5F1">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.9 -1.02 1.8 2.04'%3E%3Cpath fill='%235AC5F1' d='M0 -1L.537 -.69L-.74 -.36L.15 -.3L-.866 .4L-.866 -.5Z'/%3E%3Cpath fill='%23ED1C84' d='M0 1L-.537 .69L.74 .36L-.15 .3L.866 -.4L.866 .5Z'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/sea.css">
+    <link rel="stylesheet" href="assets/css/press.css">
 </head>
 
 <body class="is-locked">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="mark" viewBox="-0.9 -1.02 1.8 2.04"><path d="M0 -1L.537 -.69L-.74 -.36L.15 -.3L-.866 .4L-.866 -.5Z" /><path d="M0 1L-.537 .69L.74 .36L-.15 .3L.866 -.4L.866 .5Z" /></symbol>
-        <symbol id="i-boat" viewBox="0 0 32 20"><path d="M2 11h28l-4 7H7z M12 3h6v6h-6z M20 5l5 4h-5z" /></symbol>
         <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.4" r="2.2" /><path d="M4 8.6 12 10l8-1.4M12 10v5l-3.6 6M12 15l3.6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
     </svg>
     <a class="skip" href="#work" data-i="skip">Skip to the work</a>
 
-    <!-- back to front: sky, name, sea, words -->
-    <div class="sky" id="sky" aria-hidden="true"></div>
-    <div class="name" id="name" aria-hidden="true"><span class="name__en"><b>ZE</b><b>ED</b></span><span class="name__ar" lang="ar">زيـــــد</span></div>
-    <canvas id="sea" aria-hidden="true"></canvas>
+    <!-- back to front: ink on paper, type, the press (3D), type printed over it, words -->
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="ply ply--back" id="ply-back" aria-hidden="true">
+        <span class="big big--m" data-big></span>
+        <div class="tape tape--k" id="tape-k"><i data-tape></i></div>
+    </div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="ply ply--ink" aria-hidden="true"><span class="big big--c" data-big></span></div>
+    <div class="ply ply--front" id="ply-front" aria-hidden="true">
+        <div class="tape tape--m" id="tape-m"><i data-tape></i></div>
+    </div>
+    <span class="loupe" id="loupe" aria-hidden="true"></span>
 
     <header class="top" id="top-bar">
         <a class="top__mark" href="#top" aria-label="Zeed Al-Subaie"><svg aria-hidden="true"><use href="#mark" /></svg></a>
@@ -43,7 +50,7 @@
     <div class="panel" id="panel" role="dialog" aria-labelledby="panel-t" hidden>
         <p id="panel-t" data-i="access">Display settings</p>
         <label><span data-i="a_motion">Less motion</span><input type="checkbox" data-a="motion"></label>
-        <label><span data-i="a_pause">Pause the sea</span><input type="checkbox" data-a="pause"></label>
+        <label><span data-i="a_pause">Pause the 3D</span><input type="checkbox" data-a="pause"></label>
         <label><span data-i="a_big">Larger text</span><input type="checkbox" data-a="big"></label>
         <label><span data-i="a_solid">Solid background behind text</span><input type="checkbox" data-a="solid"></label>
     </div>
@@ -55,46 +62,76 @@
     </div>
 
     <main id="main">
-        <section class="ch ch--hero" id="top" data-sky="cyan" data-ink="b">
-            <div class="hero"><h1 data-i="h_name">Zeed Al-Subaie</h1><p data-i="h_line">I build software, engines and machines. Scroll to sail through them.</p></div>
+        <section class="ch ch--hero" id="top" style="--len:0.7">
+            <div class="st">
+                <div class="intro"><h1 data-i="h_name">Zeed Al-Subaie</h1><p data-i="h_line"></p></div>
+                <p class="hint" data-i="h_hint"></p>
+            </div>
         </section>
 
-        <section class="ch" id="work" data-sky="cyan" data-ink="b">
-            <div class="txt"><h2 data-i="t_h">Tadwir</h2><p data-i="t_p"></p><ul class="facts" data-facts="tadwir"></ul><button class="btn btn--fill" type="button" data-open="tadwir" data-i="t_b">Look inside Tadwir</button></div>
+        <section class="ch ch--make" id="make" style="--len:3.4">
+            <div class="st">
+                <h2 class="sr" data-i="mk_all"></h2>
+                <ol class="beats" id="beats"><li><b data-i="mk1"></b><span data-i="mk1p"></span></li><li><b data-i="mk2"></b><span data-i="mk2p"></span></li><li><b data-i="mk3"></b><span data-i="mk3p"></span></li><li><b data-i="mk4"></b><span data-i="mk4p"></span></li></ol>
+            </div>
         </section>
 
-        <section class="ch" id="engine" data-sky="black" data-ink="w">
-            <div class="txt"><h2 data-i="e_h">Boomah Engine</h2><p data-i="e_p"></p><ul class="facts" data-facts="engine"></ul><button class="btn btn--fill" type="button" data-open="engine" data-i="e_b">See the engine</button></div>
+        <section class="ch ch--tadwir" id="work" style="--len:1.3">
+            <div class="st">
+                <div class="txt"><h2 data-i="t_h">Tadwir</h2><p data-i="t_p"></p><button class="btn btn--fill" type="button" data-open="tadwir" data-i="t_b"></button></div>
+            </div>
         </section>
 
-        <section class="ch" id="boomah" data-sky="white" data-ink="b">
-            <div class="txt"><h2 data-i="b_h">Boomah</h2><p data-i="b_p"></p><ul class="facts" data-facts="boomah"></ul><button class="btn btn--fill" type="button" data-open="boomah" data-i="b_b">Read about Boomah</button></div>
+        <section class="ch ch--engine" id="engine" style="--len:1.1">
+            <div class="st">
+                <div class="txt"><h2 data-i="e_h">Boomah Engine</h2><p data-i="e_p"></p>
+                    <div class="desk" role="group" data-ia="e_h" aria-label="Boomah Engine">
+                        <div class="seg" id="seg"><button type="button" data-view="solid" aria-pressed="true" data-i="v_solid"></button><button type="button" data-view="wire" aria-pressed="false" data-i="v_wire"></button><button type="button" data-view="print" aria-pressed="false" data-i="v_print"></button></div>
+                        <label class="slide"><span data-i="v_waves"></span><input type="range" id="waves" min="0" max="100" value="45"></label>
+                        <dl class="read" id="read"><div><dt data-i="r_h"></dt><dd dir="ltr">0.00</dd></div><div><dt data-i="r_p"></dt><dd dir="ltr">0°</dd></div><div><dt data-i="r_r"></dt><dd dir="ltr">0°</dd></div></dl>
+                    </div>
+                    <button class="btn btn--fill" type="button" data-open="engine" data-i="e_b"></button></div>
+            </div>
         </section>
 
-        <section class="ch" id="station" data-sky="magenta" data-ink="b">
-            <div class="txt"><h2 data-i="s_h">SD Image Station</h2><p data-i="s_p"></p><ul class="facts" data-facts="sd"></ul><button class="btn btn--fill" type="button" data-open="sd" data-i="s_b">Open the gallery</button></div>
+        <section class="ch ch--boomah" id="boomah" style="--len:1.8">
+            <div class="st">
+                <div class="txt"><h2 data-i="b_h">Boomah</h2><p data-i="b_p"></p><ol class="loop" id="loop"><li data-i="b1"></li><li data-i="b2"></li><li data-i="b3"></li><li data-i="b4"></li></ol><button class="btn btn--fill" type="button" data-open="boomah" data-i="b_b"></button></div>
+            </div>
         </section>
 
-        <section class="ch" id="more" data-sky="black" data-ink="w">
-            <div class="txt txt--list"><h2 data-i="m_h">More builds</h2><ul class="list" id="list"></ul></div>
+        <section class="ch ch--station" id="station" style="--len:2.4">
+            <div class="st">
+                <div class="txt"><h2 data-i="s_h">SD Image Station</h2><p data-i="s_p"></p><p class="type" aria-hidden="true"><span id="typed"></span><i></i></p><button class="btn btn--fill" type="button" data-open="sd" data-i="s_b"></button></div>
+            </div>
         </section>
 
-        <section class="ch" id="about" data-sky="cyan" data-ink="b">
-            <div class="txt"><h2 data-i="a_h">Hello, I'm Zeed.</h2><p data-i="a_p"></p><p data-i="a_p2"></p><dl class="who"><div><dt data-i="w_study">Studying</dt><dd data-i="w_study_v"></dd></div><div><dt data-i="w_years">Building for</dt><dd data-i="w_years_v"></dd></div><div><dt data-i="w_tools">Tools</dt><dd data-i="w_tools_v"></dd></div></dl></div>
+        <section class="ch ch--more" id="more" style="--len:1.7">
+            <div class="st">
+                <h2 class="sr" data-i="m_h">More builds</h2><ul class="rows" id="rows"></ul>
+            </div>
         </section>
 
-        <section class="ch ch--end" id="contact" data-sky="black" data-ink="w">
-            <div class="txt"><h2 data-i="c_h">Let's build something.</h2><p data-i="c_p"></p>
-                <ul class="links">
-                    <li><a href="https://instagram.com/zeed_jdbl" target="_blank" rel="noopener"><span>Instagram</span><b dir="ltr">@zeed_jdbl</b></a></li>
-                    <li><a href="https://tiktok.com/@jdbl" target="_blank" rel="noopener"><span>TikTok</span><b dir="ltr">@jdbl</b></a></li>
-                    <li><a href="https://instagram.com/tadwir.sc" target="_blank" rel="noopener"><span data-i="t_h">Tadwir</span><b dir="ltr">@tadwir.sc</b></a></li>
-                </ul><a class="again" href="#top" data-i="again">Sail again from the start</a></div>
+        <section class="ch ch--about" id="about" style="--len:1.5">
+            <div class="st">
+                <div class="txt"><h2 data-i="a_h"></h2><p data-i="a_p"></p><p data-i="a_p2"></p><dl class="who"><div><dt data-i="w_study"></dt><dd data-i="w_study_v"></dd></div><div><dt data-i="w_years"></dt><dd data-i="w_years_v"></dd></div><div><dt data-i="w_tools"></dt><dd data-i="w_tools_v"></dd></div></dl></div>
+            </div>
         </section>
+
+        <section class="ch ch--end" id="contact" style="--len:0.7">
+            <div class="st">
+                <div class="txt"><h2 data-i="c_h"></h2><p data-i="c_p"></p>
+                    <ul class="links">
+                        <li><a href="https://instagram.com/zeed_jdbl" target="_blank" rel="noopener"><span>Instagram</span><b dir="ltr">@zeed_jdbl</b></a></li>
+                        <li><a href="https://tiktok.com/@jdbl" target="_blank" rel="noopener"><span>TikTok</span><b dir="ltr">@jdbl</b></a></li>
+                        <li><a href="https://instagram.com/tadwir.sc" target="_blank" rel="noopener"><span data-i="t_h">Tadwir</span><b dir="ltr">@tadwir.sc</b></a></li>
+                    </ul><a class="again" href="#top" data-i="again"></a></div>
+            </div>
+        </section>
+
     </main>
 
-    <nav class="route" id="route" data-ia="route" aria-label="Route"><span class="route__line"><i id="route-done"></i></span><ol id="route-stops"></ol><svg class="route__boat" id="route-boat" aria-hidden="true"><use href="#i-boat" /></svg></nav>
-
+    <div class="rollers" id="rollers" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-t" hidden>
         <div class="case__in" id="case-in" data-lenis-prevent>
             <button class="btn case__x" id="case-x" type="button" data-i="close">Close</button>
@@ -110,13 +147,13 @@
     <script src="assets/js/audio-envelope.js"></script>
     <script src="assets/js/portrait-data.js"></script>
     <script src="assets/js/data.js"></script>
-    <script src="assets/js/sea.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/press.js"></script>
+    <script src="assets/js/app.js"></script>
     <script type="module">
         // opened from disk, browsers block local modules: use the CDN copy there
         const src = location.protocol === 'file:' ? 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js' : new URL('assets/vendor/three.module.min.js', location.href).href;
-        try { window.ZEEDSea = window.ZEED_BUILD_SEA(await import(src)); } catch (e) { console.warn('[sea]', e); document.documentElement.classList.add('no-sea'); }
-        window.dispatchEvent(new Event('zeed:sea-built'));
+        try { window.ZEEDPress = window.ZEED_BUILD_PRESS(await import(src)); } catch (e) { console.warn('[press]', e); document.documentElement.classList.add('no-gl'); }
+        window.dispatchEvent(new Event('zeed:press-built'));
     </script>
 </body>
 
