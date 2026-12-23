@@ -9,7 +9,6 @@ design-system/
 assets/head/
 assets/img/frames/
 assets/img/me.webp
-assets/js/app.js
 assets/js/world.js
 assets/css/main.css
 # removed from the public site at the owner's request
