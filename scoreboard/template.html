@@ -20,7 +20,8 @@ body{background:#0c0e12;color:#fff;font:800 16px/1.5 Alx,sans-serif;min-height:1
 #stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;direction:rtl}
 #photo{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
 
-#bug{position:absolute;top:46px;right:64px;width:824px}
+#bug{position:absolute;top:76px;right:64px;width:824px;transform:scale(.88);transform-origin:top right}
+#league{position:absolute;bottom:100%;right:0;left:0;margin:0 auto;width:max-content;padding:0 22px;height:40px;background:var(--ink);font-weight:800;font-size:23px;line-height:44px}
 #bar{position:relative;z-index:1;display:flex;height:104px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.38))}
 #barclip{display:flex;height:104px;width:824px;position:relative}
 .crest{width:112px;height:104px;background:#fff;display:grid;place-items:center;flex:none}
@@ -44,7 +45,7 @@ body{background:#0c0e12;color:#fff;font:800 16px/1.5 Alx,sans-serif;min-height:1
 #clock b{display:inline-block;width:23px;text-align:center;font-weight:700}
 #clock i{display:inline-block;width:14px;text-align:center;font-style:normal;transform:translateY(-3px)}
 
-#goal{position:absolute;top:46px;right:64px;width:824px;height:104px;visibility:hidden;filter:drop-shadow(0 6px 14px rgba(0,0,0,.38))}
+#goal{transform:scale(.88);transform-origin:top right;position:absolute;top:76px;right:64px;width:824px;height:104px;visibility:hidden;filter:drop-shadow(0 6px 14px rgba(0,0,0,.38))}
 #goalin{display:flex;align-items:center;width:100%;height:100%;position:relative}
 #goal.n #goalin{background:var(--n-yellow);color:var(--n-navy)}
 #goal.h #goalin{background:var(--h-blue);color:var(--h-white)}
@@ -69,6 +70,7 @@ body.render nav{display:none} body.render #frame{max-width:none;width:1920px;hei
 <div id="frame"><div id="stage">
   <img id="photo" alt="لقطة من مباراة" src="{{match.jpg}}">
   <div id="bug" role="img" aria-label="النصر والهلال">
+    <div id="league">دوري روشن السعودي</div>
     <div id="bar"><div id="barclip">
       <div class="crest"><img class="logo-n" alt="شعار النصر" src="{{nassr}}"></div>
       <div class="name n"><span>النصر</span></div>
@@ -131,6 +133,7 @@ function render(t){
     if(el.tagName==='IMG') el.style.transform=`scale(${.7+.3*k})`; });
   const c=out((i-.8)/.4);
   $('#clock').style.transform=`translateY(${-58*(1-c)}px)`; $('#clock').style.visibility=i<.8?'hidden':'visible';
+  const l=out((i-.95)/.35); $('#league').style.opacity=l; $('#league').style.transform=`translateY(${14*(1-l)}px)`;
   paintClock(START+Math.max(0,t));
   const seen=k=>state.goals.filter(g=>g.team===k&&g.at<=t).map(g=>g.at);
   paintScore($('#sn'),seen('n'),t); paintScore($('#sh'),seen('h'),t);
