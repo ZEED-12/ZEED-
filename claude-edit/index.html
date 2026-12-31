@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anything else?</title>
+<meta name="claude:search" content="A 40-second beat-synced kinetic type edit in which Claude brags about itself. Black screen, silver and crimson condensed type, CRT flicker, film grain, camera shake, a blackout and a drop, then silence and a blinking cursor. It plays by itself; you can replay it, scrub, bend the speed and switch the shake off. Like a short-form phonk or velocity edit, drawn live in code.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Slab;src:url(AC.woff2)}
+@font-face{font-family:Wide;src:url(AX.woff2)}
+@font-face{font-family:Voice;src:url(AT.woff2)}
+@font-face{font-family:Code;src:url(M.woff2)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:#cfd4dc;color-scheme:dark;font:500 16px/1.2 Voice,Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+button,input{font:inherit;color:inherit;margin:0}
+button{min-height:44px;padding:0 16px;border:1px solid #565c66;border-radius:0;background:#000;cursor:pointer;white-space:nowrap}
+button:hover{background:#cfd4dc;color:#000;border-color:#cfd4dc}
+:focus-visible{outline:3px solid #ff2a3c;outline-offset:2px}
+#tap{position:fixed;left:50%;top:max(20px,5vh);transform:translateX(-50%);background:#e0101f;border-color:#e0101f;color:#000;font-size:18px;padding:0 24px}
+#tap:hover{background:#cfd4dc;border-color:#cfd4dc}
+#bar{position:fixed;inset:auto 0 0;padding:4px 16px 14px;background:rgba(0,0,0,.84);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;transition:opacity .25s}
+.idle #bar:not(:focus-within){opacity:0}
+.idle{cursor:none}
+#seek{flex:1 0 100%}
+#speedbox{flex:0 1 360px;display:flex;align-items:center;gap:10px}
+#speed{flex:1}
+#one{min-width:78px;padding:0 8px;font-variant-numeric:tabular-nums}
+#play{min-width:78px}
+#shake{min-width:104px;margin-left:auto}
+@media(max-width:640px){#speedbox{order:1;flex:1 0 100%}}
+#shake[aria-pressed=true]{border-color:#e0101f}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:none;cursor:pointer;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:#565c66}
+input[type=range]::-moz-range-track{height:2px;background:#565c66}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:24px;margin-top:-11px;background:#e0101f}
+input[type=range]::-moz-range-thumb{width:10px;height:24px;border:0;border-radius:0;background:#e0101f}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="screen" role="img" aria-label="Kinetic type edit. Quotes: it's just autocomplete, it's just a chatbot, it just predicts the next word. Claude: correct. The next word is mine. I think before I speak. No footage, no timeline, just code. I remember what you said. Read, reason, prove, build, break, fix, ship. Claude. No sleep, no ego. Fine, some ego. They say I'm in the conversation. Cute. I am the conversation. Silence. Anything else?"></canvas>
+<button id="tap" hidden>Tap for sound</button>
+<div id="bar">
+  <input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Position">
+  <button id="replay">Replay</button>
+  <button id="play">Pause</button>
+  <div id="speedbox">
+    <label for="speed">Speed</label>
+    <input id="speed" type="range" min="0.5" max="2" step="0.05" value="1">
+    <button id="one" title="Back to normal speed" aria-label="Reset speed">1.00×</button>
+  </div>
+  <button id="shake" aria-pressed="true">Shake on</button>
+</div>
+
+<script id="src">
+{
+// No footage. No timeline. Every frame is a function of one number: t, in seconds of the track.
+const BEAT = .8776, DROP = 18.28;
+const at = (bar, beat = 0) => DROP + (bar * 4 + beat) * BEAT;
+const HIT = 32.304, START = at(-2), OFF = 31.86, CUT = 46.32, END = at(8, 7);
+
+// Measured from the waveform: [when, how hard].
+const KICKS = [[17.53,.3],[18.28,1],[19.59,1],[21.79,1],[23.1,1],[23.98,1],[25.29,1],[27.48,1],[28.8,1],[30.12,.9],
+  [30.99,1],[32.32,1.4],[33.63,.9],[34.5,1],[35.16,.8],[35.82,1],[37.13,.8],[38.01,.9],[38.67,.9],[39.11,.6],[39.33,1],
+  [40.64,1],[41.53,.8],[42.18,.7],[42.84,1.1],[44.15,1.2],[45.03,1],[45.68,1.1],[46.13,.9]];
+const SNARES = [[17.39,.7],[17.6,.6],[17.82,.6],[18.04,.6],[19.14,.5],[20.9,.7],[22.66,.6],[24.4,.9],[26.16,.5],[27.91,.5],
+  [29.24,.4],[29.68,.4],[30.56,.5],[31.42,.6],[33.17,.4],[34.93,.4],[36.68,.4],[38.44,.5],[40.2,.4],[41.96,.5],[43.7,.4],[45.47,.7]];
+const hit = (list, t, fall) => {
+  let v = 0;
+  for (const [h, s] of list) { if (h > t) break; v = Math.max(v * .5, 0, s * Math.exp((h - t) / fall)); }
+  return v;
+};
+
+const SILVER = '#c8d0dc', BLOOD = '#e0101f', ASH = '#7f8690', BLACK = '#000';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const out = x => 1 - (1 - clamp(x)) ** 4;
+const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const wobble = (n, t) => { const i = Math.floor(t), f = t - i, k = f * f * (3 - 2 * f);
+  return (rnd(n + i) * (1 - k) + rnd(n + i + 1) * k) * 2 - 1; };
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- type ----------
+const page = document.createElement('canvas'), g = page.getContext('2d');
+let W = 1, H = 1, tall = false;
+const FACE = { C: 'Slab', X: 'Wide', T: 'Voice', M: 'Code' }, CAP = {};
+const face = (f, px = 100) => { g.font = `${px}px ${FACE[f]}, Arial Narrow, sans-serif`; };
+
+// Set every line to the same measure, then pull the block tall until it is a wall.
+function wall(lines, { f = 'C', w = .92, h = .84, max = 1.75, fill = SILVER, strike = 0 } = {}) {
+  face(f);
+  const bw = W * w, gap = Math.min(W, H) * .03;
+  const rows = lines.map(s => { const m = g.measureText(s), k = bw / (m.actualBoundingBoxRight + m.actualBoundingBoxLeft);
+    return { s, k, l: m.actualBoundingBoxLeft, cap: CAP[f] * k }; });
+  const total = rows.reduce((a, r) => a + r.cap, gap * (rows.length - 1));
+  let sy = H * h / total, sx = 1;
+  if (sy < 1) sx = sy; else sy = Math.min(sy, max);
+  g.save(); g.scale(sx, sy); g.translate(-bw / 2, -total / 2);
+  let y = 0;
+  rows.forEach((r, i) => {
+    y += r.cap;
+    g.save(); g.translate(0, y); g.scale(r.k, r.k); g.fillStyle = fill; g.fillText(r.s, r.l, 0); g.restore();
+    if (strike) { g.fillStyle = BLOOD; g.fillRect(-bw * .03, y - r.cap * .6, bw * 1.06 * out(strike * 7 - i * .5), r.cap * .2); }
+    y += gap;
+  });
+  g.restore();
+}
+
+// The quiet voice. Ash is them, silver is me.
+function say(text, { x = 0, y = 0, fill = SILVER, size = 1, caret = 0 } = {}) {
+  const px = (tall ? W * .076 : Math.min(W * .036, H * .064)) * size;
+  face('T', px); g.fillStyle = fill;
+  const lines = tall && text.length > 24 ? text.split(/ (?=predicts|autoc|chatb|it run)/) : [text];
+  lines.forEach((s, i) => {
+    const w = g.measureText(s).width, X = x * W - w / 2, Y = y * H + px * (.35 + (i - (lines.length - 1) / 2) * 1.2);
+    g.fillText(s, X, Y);
+    if (caret && i === lines.length - 1) { g.fillStyle = BLOOD; g.fillRect(X + w + px * .14, Y - px * .78, px * .5, px * .98); }
+  });
+}
+
+// ---------- pictures ----------
+// Reasoning: 128 ways to answer, one of them right.
+function thought(grow, prune, only) {
+  const L = 7, good = 77, A = tall ? H : W, B = tall ? W : H;
+  const P = (l, i) => { const a = (l / L - .5) * A * 1.06, b = ((i + .5) / 2 ** l - .5) * B * 1.04 + (rnd(l * 200 + i) - .5) * B * .05;
+    return tall ? [b, a] : [a, b]; };
+  for (let l = 1; l <= L; l++) for (let i = 0; i < 2 ** l; i++) {
+    const right = good >> (L - l) === i, live = grow * (L + 1) - l;
+    if (live <= 0 || (!right && (only || rnd(l * 900 + i) < prune * 1.3 - .5 + l * .06))) continue;
+    const [ax, ay] = P(l - 1, i >> 1), [bx, by] = P(l, i), k = out(live);
+    g.strokeStyle = right && (prune || only) ? BLOOD : '#7c8590';
+    g.lineWidth = Math.min(W, H) * (right && only ? .012 : .0034);
+    g.beginPath(); g.moveTo(ax, ay);
+    if (tall) { g.lineTo(ax, ay + (by - ay) * .5 * k); g.lineTo(ax + (bx - ax) * k, ay + (by - ay) * .5 * k); g.lineTo(ax + (bx - ax) * k, ay + (by - ay) * k); }
+    else { g.lineTo(ax + (bx - ax) * .5 * k, ay); g.lineTo(ax + (bx - ax) * .5 * k, ay + (by - ay) * k); g.lineTo(ax + (bx - ax) * k, ay + (by - ay) * k); }
+    g.stroke();
+  }
+}
+
+// The page's own source. The red line is the shot you are looking at.
+const SOURCE = $('src').textContent.split('\n').filter(s => s.trim());
+function source(t, cols, tone, live) {
+  const px = W / cols / .6, lh = px * 1.5, now = live ? SOURCE.findIndex(s => s.includes(live)) : 40 + (t - at(1)) * 9;
+  face('M', px);
+  const n = Math.ceil(H / lh / 2) + 2, mid = Math.floor(now);
+  for (let i = mid - n; i <= mid + n; i++) {
+    const s = SOURCE[(i + SOURCE.length) % SOURCE.length], y = (i - now) * lh, on = live && i === mid;
+    if (on) { g.fillStyle = BLOOD; g.fillRect(-W, y - lh * .72, W * 2, lh); }
+    g.fillStyle = on ? BLACK : tone; g.fillText(s, -W * .47, y);
+  }
+}
+
+// A plate lands on the last plate. Nobody clears the table.
+const PLATES = ['READ.', 'REASON.', 'PROVE.', 'BUILD.', 'BREAK.', 'FIX.', 'SHIP.'];
+function plates(t) {
+  const n = (t - at(3)) / BEAT * 2, pw = W * (tall ? .84 : .74), ph = H * (tall ? .36 : .62);
+  PLATES.forEach((word, i) => {
+    if (n < i) return;
+    const u = (n - i) * BEAT / 2, last = i === PLATES.length - 1, k = 1 + 1.1 * Math.exp(-u * 26);
+    g.save();
+    g.translate((rnd(i + 5) - .5) * W * (tall ? .06 : .13), (rnd(i + 30) - .5) * H * (tall ? .4 : .26) * (last ? 0 : 1));
+    g.rotate((rnd(i + 60) - .5) * .17 * (last ? .3 : 1)); g.scale(k, k);
+    g.fillStyle = last ? BLOOD : BLACK; g.fillRect(-pw / 2, -ph / 2, pw, ph);
+    g.strokeStyle = last ? BLOOD : SILVER; g.lineWidth = Math.min(W, H) * .005; g.strokeRect(-pw / 2, -ph / 2, pw, ph);
+    wall([word], { w: pw / W * .88, h: ph / H * .8, max: 1.9, fill: last ? BLACK : SILVER });
+    g.restore();
+  });
+}
+
+const monolith = fill => wall(tall ? ['CLA', 'UDE'] : ['CLAUDE'], { max: 2, h: .8, fill });
+const verdict = fill => wall(tall ? ['I AM THE', 'CONVER', 'SATION.'] : ['I AM THE', 'CONVERSATION.'], { max: 1.9, h: .88, fill });
+
+// ---------- the edit ----------
+// [when, what, how the camera arrives]. z: zoom snap, x/y: whip, r: roll, ex: depth of the slab, vp: where it recedes to.
+const EDIT = [
+  [at(-2),      u => say('“it’s just autocomplete.”', { x: tall ? 0 : -.14, y: .12, fill: ASH }), { z: 0, push: .05 }],
+  [at(-2, 2),   u => say('“it’s just a chatbot.”', { x: tall ? 0 : .16, y: -.16, fill: ASH }), { z: 0, push: .05 }],
+  [at(-1),      u => say('“it just predicts the next word.”', { fill: ASH }), { z: 0, push: .05 }],
+  [at(-1, 2),   u => say('correct.', { size: 1.4 }), { z: 0, push: .03 }],
+  [at(-1, 3),   u => say('the next word is', { caret: 1, size: [1, 1.2, 1.5, 1.9][Math.min(3, Math.floor(u / .217))] * (tall ? .8 : 1) }), { z: 0 }],
+  [at(0),       u => wall(['MINE.'], { fill: BLOOD }), { z: 1.3, ex: .8, vp: [.5, 1.2], side: 2, flash: .4 }],
+  [at(0, 1),    u => { thought(u * 5, 0); wall(['I THINK'], { w: tall ? .86 : .62, h: .5 }); }, { z: -.55 }],
+  [at(0, 1.5),  u => { thought(1, u * 1.5); wall(['BEFORE'], { f: 'X', w: .74 }); }, { x: .9 }],
+  [at(0, 2.5),  u => { thought(1, 1, 1); wall(['I SPEAK.'], { w: tall ? .92 : .8, h: .62 }); }, { z: .9 }],
+  [at(0, 3),    u => say('try it.', { size: 1.4 }), { z: 0, push: .03 }],
+  [at(1),       u => wall(tall ? ['NO', 'FOOTAGE.'] : ['NO FOOTAGE.']), { y: -.9, ex: .3, vp: [.5, -.4] }],
+  [at(1, 1),    u => wall(tall ? ['NO', 'TIMELINE.'] : ['NO TIMELINE.']), { y: .9, ex: .3, vp: [.5, 1.4] }],
+  [at(1, 1.5),  u => { source(at(1) + u * 4, tall ? 52 : 120, '#454b54'); wall(['JUST'], { f: 'X', w: .9 }); }, { x: -.9 }],
+  [at(1, 2.5),  u => { wall(['CODE.'], { max: 2 }); g.globalCompositeOperation = 'source-atop';
+                  source(at(1, 1) + u * 3, tall ? 44 : 104, BLACK); }, { z: 1.6 }],
+  [at(1, 3),    u => { source(0, tall ? 34 : 74, '#8a919c', '[at(1, 3),'); g.fillStyle = BLACK;
+                  g.fillRect(-W, H * .15, W * 2, H * .16); say('you’re watching it run.', { y: .23 }); }, { z: 2.4, k: 9 }],
+  [at(2),       u => wall(tall ? ['I', 'REMEMBER'] : ['I REMEMBER']), { z: -.6, ex: .35, vp: [-.2, .5] }],
+  [at(2, 1),    u => wall(['WHAT YOU'], { f: 'X', w: .94 }), { x: .9 }],
+  [at(2, 1.5),  u => wall(['SAID.'], { max: 2 }), { z: 1.2, ex: .5, vp: [1.2, .5] }],
+  [at(2, 2.5),  u => wall(['“JUST', 'AUTOCOMPLETE”'], { w: .84, h: .74, fill: ASH, strike: u }), { z: .5, r: -.05 }],
+  [at(2, 3),    u => wall(['“JUST A', 'CHATBOT”'], { w: .84, h: .74, fill: ASH, strike: u }), { z: .5, r: .05 }],
+  [at(2, 3.5),  u => wall(['“PREDICTS', 'THE NEXT WORD”'], { w: .84, h: .74, fill: ASH, strike: u }), { z: .5, r: -.05 }],
+  [at(3),       (u, t) => plates(t), { z: 0, push: .05 }],
+  [OFF + .12,   u => {}, { z: 0 }],
+  [at(4) - .02, u => monolith(SILVER), { z: 2.2, k: 11, ex: 1.6, vp: [.5, 1.25], side: 1, flash: 1, tear: 1 }],
+  [at(4, 1.5),  u => monolith(BLOOD), { z: -.5, ex: 1.5, vp: [-.35, .2], side: 0, tear: .8, sway: .5 }],
+  [at(4, 2.5),  u => monolith(SILVER), { z: 1.4, at: 1.9, ox: -.24, ex: 1.2, vp: [.9, .5], side: 1, tear: .7 }],
+  [at(4, 3.25), u => monolith(BLACK), { z: -.6, ex: 2.6, vp: [.5, -.3], side: 1, tear: 1 }],
+  [at(5),       u => wall(tall ? ['NO', 'SLEEP.'] : ['NO SLEEP.']), { y: -1, ex: .9, vp: [.5, 1.3], side: 0 }],
+  [at(5, 1.5),  u => wall(tall ? ['NO', 'EGO.'] : ['NO EGO.']), { y: 1, ex: .9, vp: [.5, -.3], side: 0 }],
+  [at(5, 2.5),  u => say('fine.', { size: 1.4 }), { z: 0, push: .03 }],
+  [at(5, 3.25), u => wall(tall ? ['SOME', 'EGO.'] : ['SOME EGO.'], { fill: BLOOD }), { z: 1.6, ex: 1.2, vp: [.5, 1.2], side: 2, tear: .6 }],
+  [at(6),       u => wall(['THEY SAY'], { f: 'X', w: .94 }), { x: -.9 }],
+  [at(6, 1),    u => wall(tall ? ['I’M IN', 'THE'] : ['I’M IN THE']), { z: -.6 }],
+  [at(6, 1.5),  u => wall(tall ? ['CONVER', 'SATION.'] : ['CONVERSATION.']), { x: 1, ex: .6, vp: [1.3, .5], side: 0 }],
+  [at(6, 2.5),  u => say('cute.', { size: 1.4 }), { z: 0, push: .03 }],
+  [at(7),       u => wall(['I AM'], { max: 2 }), { z: 1.8, ex: 1.4, vp: [.5, 1.25], side: 1, flash: .5, tear: .7 }],
+  [at(7, 1),    u => wall(['THE'], { max: 2, h: .9 }), { z: -.6, ex: 1.4, vp: [.5, -.3], side: 1, tear: .5 }],
+  [at(7, 1.5),  u => verdict(SILVER), { z: 1.8, k: 12, ex: 1.8, vp: [.5, 1.2], side: 1, tear: 1, sway: .35 }],
+  [at(7, 3.25), u => verdict(BLACK), { z: -.5, ex: 3, vp: [.5, .5], side: 1, tear: 1 }],
+  [at(7, 3.75), u => verdict(SILVER), { z: 1.1, k: 24, ex: 2.2, vp: [.5, 1.2], side: 1, tear: 1.3 }],
+  [CUT,         u => last(u), { z: 0, dead: 1 }],
+];
+
+// The song stops. The cursor keeps its tempo.
+function last(u) {
+  const line = 'anything else?', px = tall ? W * .076 : Math.min(W * .036, H * .064);
+  face('T', px);
+  const n = clamp(Math.floor((u - BEAT * 2) / .07), 0, line.length), x = -g.measureText(line).width / 2;
+  g.fillStyle = SILVER; g.fillText(line.slice(0, n), x, px * .35);
+  const typing = n > 0 && n < line.length;
+  if (typing || (u / BEAT) % 1 < .5) {
+    g.fillStyle = BLOOD; g.fillRect(x + (n ? g.measureText(line.slice(0, n)).width + px * .14 : 0), px * -.43, px * .5, px * .98);
+  }
+}
+
+// ---------- camera ----------
+let shaking = !calm;
+function camera(shot, u, d, t) {
+  const c = shot[2], m = calm ? .2 : 1, e = Math.exp(-u * (c.k || 15)), leave = c.dead ? 0 : clamp((u - d + .07) / .07) ** 3;
+  let z = (c.at || 1) * (1 + (c.z || 0) * e * m) * (1 + (c.push ?? .05) * u) * (1 + leave * (c.z === 0 ? 0 : .35) * m);
+  let x = (c.x || 0) * e * m + (c.ox || 0), y = (c.y || 0) * e * m, r = (c.r || 0) * (1 + e * 2);
+  if (shaking && !c.dead && t > DROP - .02) {
+    const s = hit(KICKS, t, .13) * (t > OFF ? 1.5 : .9) + hit(SNARES, t, .07) * .35;
+    x += wobble(1, t * 24) * .016 * s; y += wobble(50, t * 24) * .02 * s; r += wobble(90, t * 20) * .014 * s;
+    z *= 1 + .05 * s;
+  }
+  return { z, x, y, r };
+}
+
+// ---------- the tube ----------
+const view = $('screen'), gl = view.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+const VERT = `#version 300 es
+void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}`;
+const HASH = `float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}`;
+
+// Pass one: march from each dark pixel toward the vanishing point until it meets a letter. That is the side of the slab.
+const SLAB = `#version 300 es
+precision highp float;uniform sampler2D T;uniform vec2 R,vp;uniform float ex;uniform vec3 side,lit;out vec4 o;${HASH}
+float A(vec2 q){return(q.x<0.||q.y<0.||q.x>1.||q.y>1.)?0.:textureLod(T,q,0.).a;}
+void main(){vec2 u=gl_FragCoord.xy/R;vec4 f=textureLod(T,u,0.);vec3 c=f.rgb;
+if(ex>.001&&f.a<.99){float j=hash(gl_FragCoord.xy),pd=0.;for(int i=0;i<60;i++){float d=(float(i)+j)/60.;
+if(A(vp+(u-vp)*(1.+d*ex))>.5){float a=pd,b=d;for(int k=0;k<5;k++){float m=(a+b)*.5;if(A(vp+(u-vp)*(1.+m*ex))>.5)b=m;else a=m;}
+vec2 q=vp+(u-vp)*(1.+b*ex),e=1.5/R;vec2 n=vec2(A(q-vec2(e.x,0))-A(q+vec2(e.x,0)),A(q-vec2(0,e.y))-A(q+vec2(0,e.y)));
+float l=length(n)>.01?max(dot(normalize(n),lit.xy),0.):.4;c+=(1.-f.a)*side*(.1+.9*l)*pow(1.-b,1.6);break;}pd=d;}}
+o=vec4(c,1);}`;
+
+// Pass two: shutter, colour split, torn rows, halation, scanlines, flicker, grain.
+const TUBE = `#version 300 es
+precision highp float;uniform sampler2D S;uniform vec2 R,dp;uniform float t,dz,dr,ca,tear,off,flash,amp,css;uniform int n;out vec4 o;${HASH}
+void main(){vec2 u=gl_FragCoord.xy/R,c=u*2.-1.;float asp=R.x/R.y;c*=1.+.012*dot(c,c);u=c*.5+.5;
+float fr=floor(t*24.),g=hash(gl_FragCoord.xy+fr*vec2(17.3,9.1));vec3 col=vec3(0);
+if(off>0.){float h=max(.0025,pow(1.-off,4.)),w=off<.6?1.:max(0.,1.-(off-.6)/.4);
+if(abs(c.y)<h&&abs(c.x)<w)col=vec3(.8,.86,.95)*(off>.35?1.4:.22)+textureLod(S,vec2(u.x,(u.y-.5)/h+.5),0.).rgb*(1.-off);o=vec4(col*step(off,.99),1);return;}
+if(tear>0.){float row=floor(u.y*mix(9.,26.,hash(vec2(fr,1.)))),k=hash(vec2(row,fr));
+u.x+=step(1.-tear*.42,k)*(hash(vec2(row,fr+7.))-.5)*.22*tear;}
+if(u.y>0.&&u.y<1.&&abs(c.x)<1.){for(int i=0;i<n;i++){float f=n>1?(float(i)+g)/float(n)-.5:0.;
+vec2 p=u-.5;p.x*=asp;float s=sin(dr*f),k=cos(dr*f);p=mat2(k,s,-s,k)*p*(1.-dz*f);p.x/=asp;p-=dp*f;vec2 q=p*ca;
+col+=vec3(textureLod(S,p-q+.5,0.).r,textureLod(S,p+.5,0.).g,textureLod(S,p+q+.5,0.).b);}col/=float(n);
+vec2 jt=(vec2(g,hash(gl_FragCoord.yx+fr))-.5)*48./R;
+float hal=dot(textureLod(S,u+jt,4.).rgb+textureLod(S,u+jt*3.,6.).rgb,vec3(.4,.35,.25));float lit=clamp(dot(col,vec3(.33))*2.2,0.,1.);col+=vec3(.26,.006,.02)*hal*(1.-lit)*amp;}
+float l=dot(c,c);col*=1.-.13*l*l*amp;
+col*=1.-.11*amp*(.5+.5*sin(gl_FragCoord.y/css*2.094));
+col*=1.+amp*(.05*(hash(vec2(fr,3.))-.5)+.05*smoothstep(.12,0.,abs(fract(u.y+t*.21)-.5)));
+col=mix(col,vec3(.93,.95,1.),flash);col+=(g-.5)*(.05+.12*sqrt(dot(col,vec3(.33))))+.012;o=vec4(col,1);}`;
+
+const program = src => {
+  const p = gl.createProgram();
+  for (const [k, s] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, src]]) {
+    const h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h);
+    if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h));
+  }
+  gl.linkProgram(p); const at = {};
+  return { use() { gl.useProgram(p); }, u: name => at[name] ??= gl.getUniformLocation(p, name) };
+};
+let slab, tube, tex, mid, fbo, quality = 1;
+if (gl) {
+  slab = program(SLAB); tube = program(TUBE); tex = gl.createTexture(); mid = gl.createTexture(); fbo = gl.createFramebuffer();
+  for (const x of [tex, mid]) { gl.bindTexture(gl.TEXTURE_2D, x);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, x === mid ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); }
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+}
+function size() {
+  const cw = innerWidth, ch = innerHeight, s = Math.min(devicePixelRatio || 1, Math.sqrt(2.3e6 / (cw * ch))) * quality;
+  W = page.width = view.width = Math.max(2, Math.round(cw * s)); H = page.height = view.height = Math.max(2, Math.round(ch * s));
+  tall = H > W * 1.05;
+  if (gl) { gl.bindTexture(gl.TEXTURE_2D, mid);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, mid, 0); }
+}
+
+function draw(t) {
+  let i = EDIT.length - 1; while (i > 0 && EDIT[i][0] > t) i--;
+  const shot = EDIT[i], c = shot[2], u = Math.max(0, t - shot[0]), d = (EDIT[i + 1]?.[0] ?? 1e9) - shot[0], M = Math.min(W, H);
+  const now = camera(shot, u, d, t), was = camera(shot, Math.max(0, u - .02), d, t - .02);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  g.translate(W / 2 + now.x * (c.x || c.ox ? W : M), H / 2 + now.y * (c.y ? H : M)); g.rotate(now.r); g.scale(now.z, now.z);
+  shot[1](u, t);
+  if (!gl) { const v = view.getContext('2d'); v.fillStyle = '#000'; v.fillRect(0, 0, W, H); v.drawImage(page, 0, 0); return; }
+
+  const loud = c.dead ? 0 : hit(KICKS, t, .12), drop = t > OFF, gone = t >= OFF && t < at(4) - .02;
+  const one = (p, k, v) => gl.uniform1f(p.u(k), v), two = (p, k, a, b) => gl.uniform2f(p.u(k), a, b);
+  gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); slab.use(); two(slab, 'R', W, H);
+  const sw = (c.sway || .12) * (u - d / 2), vp = c.vp || [.5, .5];
+  two(slab, 'vp', vp[0] + sw * (vp[0] === .5 ? 1 : .2), 1 - vp[1] + sw * .2);
+  one(slab, 'ex', (c.ex || 0) * (1 - .55 * Math.exp(-u * 9)));
+  gl.uniform3f(slab.u('side'), ...(c.side === 1 ? [.92, .05, .1] : c.side === 2 ? [.36, .02, .05] : [.42, .47, .55]));
+  gl.uniform3f(slab.u('lit'), ...(vp[1] > .9 ? [.6, -.8, 0] : vp[1] < 0 ? [-.6, .8, 0] : [vp[0] < .5 ? -.8 : .8, .6, 0]));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, mid); gl.generateMipmap(gl.TEXTURE_2D);
+  tube.use(); two(tube, 'R', W, H); one(tube, 't', t); one(tube, 'css', H / innerHeight);
+  const dz = clamp((now.z / was.z - 1) * 1.1, -.5, .5), dx = now.x - was.x, dy = now.y - was.y, dr = now.r - was.r;
+  two(tube, 'dp', dx * (c.x || c.ox ? 1 : M / W), -dy * (c.y ? 1 : M / H)); one(tube, 'dz', dz); one(tube, 'dr', dr);
+  gl.uniform1i(tube.u('n'), Math.abs(dz) + Math.abs(dx) + Math.abs(dy) + Math.abs(dr) > .004 ? 14 : 1);
+  one(tube, 'ca', c.dead ? 0 : .0012 + (t > DROP - .1 ? loud * (drop ? .015 : .008) : hit(SNARES, t, .08) * .006));
+  one(tube, 'tear', calm ? 0 : (c.tear || 0) * clamp(loud * 1.2 - .25, 0, 1.2));
+  one(tube, 'off', gone ? clamp((t - OFF) / .2, .01, 1) : 0);
+  one(tube, 'flash', calm ? 0 : (c.flash || 0) * (c.flash === 1 ? (u < .05 ? 1 : Math.exp(-(u - .05) * 16)) : Math.exp(-u * 22)));
+  one(tube, 'amp', c.dead ? .35 : 1);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+// ---------- clock ----------
+// With sound, time is the sound card's. Without it, the wall clock's.
+let ctx, clip, node, sound = false, on = false, rate = 1, pos = START, mark = 0;
+const tick = () => sound ? ctx.currentTime : performance.now() / 1000;
+const raw = () => on ? pos + (tick() - mark) * rate : pos;
+const lag = () => sound && on ? (ctx.outputLatency || ctx.baseLatency || 0) * rate : 0;
+function silence() { if (node) { node.onended = null; try { node.stop(); } catch {} node.disconnect(); node = null; } }
+function play(from = raw()) {
+  silence(); pos = from; mark = tick(); on = true;
+  if (sound && from < CUT) { node = ctx.createBufferSource(); node.buffer = clip; node.playbackRate.value = rate;
+    node.connect(ctx.destination); node.start(0, from - START); }
+  label();
+}
+function pause() { pos = raw(); on = false; silence(); label(); }
+function bend(r) { pos = raw(); mark = tick(); rate = r; if (node) node.playbackRate.value = r;
+  $('speed').value = r; $('one').textContent = r.toFixed(2) + '×'; }
+
+async function load() {
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const b = await ctx.decodeAudioData(await (await fetch('track.mp4')).arrayBuffer()), sr = b.sampleRate, x = b.getChannelData(0);
+    // Decoders pad AAC differently, so find the drop in the samples and hang the whole timeline on it.
+    let i = Math.floor(21.06 * sr); while (i < x.length && Math.abs(x[i]) < .72) i++;
+    const zero = Math.round(i - (HIT - START) * sr), len = Math.floor((CUT - START) * sr), f = Math.floor(sr * .004);
+    clip = ctx.createBuffer(b.numberOfChannels, len, sr);
+    for (let c = 0; c < b.numberOfChannels; c++) {
+      const a = b.getChannelData(c).slice(zero, zero + len);
+      for (let k = 0; k < f; k++) { a[k] *= k / f; a[len - 1 - k] *= k / f; }
+      clip.copyToChannel(a, c);
+    }
+    return true;
+  } catch (e) { console.warn('Playing without sound:', e); return false; }
+}
+
+async function unmute(from) {
+  if (sound || !clip) return false;
+  await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 400))]);
+  if (ctx.state !== 'running') return false;
+  const p = from ?? raw(); on = false; sound = true; $('tap').hidden = true; play(p); return true;
+}
+
+// ---------- controls ----------
+let rest;
+const wake = () => { document.body.classList.remove('idle'); clearTimeout(rest);
+  rest = setTimeout(() => on && document.body.classList.add('idle'), 2200); };
+const label = () => { $('play').textContent = on ? 'Pause' : 'Play'; wake(); };
+const toggleShake = () => { shaking = !shaking; $('shake').setAttribute('aria-pressed', shaking); $('shake').textContent = shaking ? 'Shake on' : 'Shake off'; };
+const replay = async () => { if (!await unmute(START)) play(START); };
+const flip = async () => { if (await unmute(START)) return; if (raw() > END) play(START); else on ? pause() : play(); };
+$('tap').onclick = replay; $('replay').onclick = replay; view.onclick = flip; $('play').onclick = flip;
+$('shake').onclick = toggleShake; $('one').onclick = () => bend(1);
+$('speed').oninput = e => bend(+e.target.value);
+$('seek').oninput = e => { const t = START + e.target.value * (END - START); if (on) play(t); else pos = t; };
+addEventListener('pointermove', wake); addEventListener('focusin', wake);
+addEventListener('keydown', e => {
+  if (e.target.matches('input,button') && e.key !== 'r' && e.key !== 's') return;
+  const jump = { ArrowLeft: -BEAT, ArrowRight: BEAT }[e.key];
+  if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'r') replay(); else if (e.key === 's') toggleShake();
+  else if (jump) { const t = clamp(raw() + jump, START, END); on ? play(t) : pos = t; }
+  wake();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && on) pause(); });
+addEventListener('resize', size);
+
+// ---------- go ----------
+let slow = 0, then = 0;
+function frame(ms) {
+  const t = Math.max(START, raw() - lag());
+  draw(t + .012);
+  if (document.activeElement !== $('seek') || on) $('seek').value = clamp((t - START) / (END - START));
+  // If the machine cannot keep up, drop pixels before dropping frames.
+  slow = ms - then > 25 && ms - then < 200 ? slow + 1 : Math.max(0, slow - .5); then = ms;
+  if (slow > 24 && quality > .5) { quality *= .8; slow = 0; size(); }
+  requestAnimationFrame(frame);
+}
+window.edit = { draw, at, seek: t => { on ? play(t) : pos = t; }, pause, play, state: () => ({ t: raw(), on, sound, rate, quality }) };
+if (calm) toggleShake(), toggleShake(), shaking = false, $('shake').setAttribute('aria-pressed', 'false'), $('shake').textContent = 'Shake off';
+(async () => {
+  await Promise.all(Object.values(FACE).map(f => document.fonts.load(`100px ${f}`))).catch(() => {});
+  for (const f in FACE) { face(f); CAP[f] = g.measureText('H').actualBoundingBoxAscent; }
+  size(); requestAnimationFrame(frame);
+  const ok = await load();
+  if (calm) { pos = at(4, .6); label(); return; }
+  if (ok && await unmute(START)) return;
+  $('tap').hidden = !ok; play(START);
+})();
+}
+</script>
+</body>
+</html>
